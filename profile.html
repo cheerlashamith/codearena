@@ -1,0 +1,1024 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CodeArena - User Profile</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Global Styles */
+        :root {
+            --primary-color: #6200ee;
+            --secondary-color: #03dac6;
+            --bg-color: #121212;
+            --text-color: #ffffff;
+            --card-bg: #1e1e1e;
+            --accent-color: #ff4081;
+            --success-color: #4caf50;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* Header */
+        header {
+            background-color: rgba(0, 0, 0, 0.8);
+            padding: 15px 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            color: var(--secondary-color);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+        }
+
+        .logo i {
+            margin-right: 10px;
+            color: var(--accent-color);
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+
+        .nav-links li {
+            margin-left: 20px;
+        }
+
+        .nav-links a {
+            color: var(--text-color);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--secondary-color);
+        }
+
+        .hamburger {
+            display: none;
+            cursor: pointer;
+            font-size: 24px;
+        }
+
+        /* Profile Section */
+        .profile-section {
+            background-color: var(--card-bg);
+            border-radius: 10px;
+            margin-top: 40px;
+            padding: 30px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        .profile-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 30px;
+            justify-content: space-between;
+        }
+
+        .profile-info {
+            display: flex;
+            align-items: center;
+        }
+
+        .profile-avatar {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            background-color: var(--primary-color);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 20px;
+            font-size: 36px;
+            color: var(--text-color);
+            border: 3px solid var(--secondary-color);
+        }
+
+        .profile-name-info h1 {
+            font-size: 24px;
+            margin-bottom: 5px;
+        }
+
+        .username {
+            color: var(--secondary-color);
+            font-size: 16px;
+        }
+
+        .edit-profile-btn {
+            background-color: var(--primary-color);
+            color: var(--text-color);
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: background-color 0.3s;
+            display: flex;
+            align-items: center;
+        }
+
+        .edit-profile-btn i {
+            margin-right: 8px;
+        }
+
+        .edit-profile-btn:hover {
+            background-color: #7c4dff;
+        }
+
+        /* Profile Content */
+        .profile-content {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 30px;
+        }
+
+        .profile-stats {
+            background-color: rgba(0, 0, 0, 0.2);
+            border-radius: 8px;
+            padding: 20px;
+            height: fit-content;
+        }
+
+        .stat-item {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .stat-label {
+            color: var(--text-color);
+            opacity: 0.8;
+        }
+
+        .stat-value {
+            font-weight: 600;
+            color: var(--secondary-color);
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 10px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 5px;
+            overflow: hidden;
+            margin-top: 5px;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background-color: var(--primary-color);
+            border-radius: 5px;
+            transition: width 0.3s;
+        }
+
+        .profile-details {
+            background-color: rgba(0, 0, 0, 0.2);
+            border-radius: 8px;
+            padding: 20px;
+        }
+
+        .details-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .details-heading h2 {
+            font-size: 20px;
+        }
+
+        .detail-item {
+            margin-bottom: 15px;
+        }
+
+        .detail-label {
+            color: var(--text-color);
+            opacity: 0.8;
+            margin-bottom: 5px;
+        }
+
+        .detail-value {
+            font-weight: 500;
+            padding: 10px;
+            background-color: rgba(0, 0, 0, 0.2);
+            border-radius: 5px;
+        }
+
+        /* Edit Form */
+        .edit-form {
+            display: none;
+        }
+
+        .edit-form.active {
+            display: block;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            color: var(--text-color);
+            opacity: 0.8;
+        }
+
+        .form-group input, .form-group textarea {
+            width: 100%;
+            padding: 10px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 5px;
+            color: var(--text-color);
+        }
+
+        .form-group input:focus, .form-group textarea:focus {
+            outline: none;
+            border-color: var(--primary-color);
+        }
+
+        .form-actions {
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        .cancel-btn {
+            background-color: transparent;
+            color: var(--text-color);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        .cancel-btn:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+        }
+
+        .save-btn {
+            background-color: var(--success-color);
+            color: var(--text-color);
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        .save-btn:hover {
+            background-color: #45a049;
+        }
+
+        /* Badges Section */
+        .badges-section {
+            margin-top: 30px;
+            background-color: var(--card-bg);
+            border-radius: 10px;
+            padding: 30px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        .badges-heading {
+            margin-bottom: 20px;
+        }
+
+        .badges-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+            gap: 20px;
+        }
+
+        .badge-item {
+            background-color: rgba(0, 0, 0, 0.2);
+            border-radius: 8px;
+            padding: 15px;
+            text-align: center;
+            transition: transform 0.3s;
+        }
+
+        .badge-item:hover {
+            transform: translateY(-5px);
+        }
+
+        .badge-icon {
+            font-size: 32px;
+            color: var(--accent-color);
+            margin-bottom: 10px;
+        }
+
+        .badge-name {
+            font-size: 14px;
+            margin-bottom: 5px;
+        }
+
+        .badge-description {
+            font-size: 12px;
+            color: var(--text-color);
+            opacity: 0.7;
+        }
+
+        /* Recent Activity */
+        .activity-section {
+            margin-top: 30px;
+            background-color: var(--card-bg);
+            border-radius: 10px;
+            padding: 30px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        .activity-heading {
+            margin-bottom: 20px;
+        }
+
+        .activity-list {
+            list-style: none;
+        }
+
+        .activity-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .activity-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: rgba(0, 0, 0, 0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 15px;
+        }
+
+        .activity-icon i {
+            color: var(--secondary-color);
+        }
+
+        .activity-content {
+            flex: 1;
+        }
+
+        .activity-type {
+            font-weight: 600;
+            margin-bottom: 3px;
+        }
+
+        .activity-time {
+            font-size: 12px;
+            color: var(--text-color);
+            opacity: 0.7;
+        }
+
+        /* Footer */
+        footer {
+            background-color: rgba(0, 0, 0, 0.8);
+            padding: 30px 0;
+            margin-top: 50px;
+            text-align: center;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            list-style: none;
+            margin-bottom: 20px;
+        }
+
+        .footer-links li {
+            margin: 0 15px;
+        }
+
+        .footer-links a {
+            color: var(--text-color);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-links a:hover {
+            color: var(--secondary-color);
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 20px;
+        }
+
+        .social-links a {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: rgba(255, 255, 255, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 10px;
+            color: var(--text-color);
+            transition: background-color 0.3s;
+        }
+
+        .social-links a:hover {
+            background-color: var(--primary-color);
+        }
+
+        .copyright {
+            color: var(--text-color);
+            opacity: 0.7;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .profile-content {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+                flex-direction: column;
+                position: absolute;
+                top: 70px;
+                left: 0;
+                width: 100%;
+                background-color: rgba(0, 0, 0, 0.9);
+                padding: 20px;
+                z-index: 100;
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+
+            .nav-links li {
+                margin: 10px 0;
+            }
+
+            .hamburger {
+                display: block;
+            }
+
+            .profile-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .profile-info {
+                margin-bottom: 20px;
+            }
+
+            .badges-grid {
+                grid-template-columns: repeat(auto-fill, minmax(80px, 1fr));
+            }
+        }
+
+        @media (max-width: 576px) {
+            .profile-avatar {
+                width: 80px;
+                height: 80px;
+                font-size: 28px;
+            }
+
+            .profile-name-info h1 {
+                font-size: 20px;
+            }
+
+            .badges-grid {
+                grid-template-columns: repeat(auto-fill, minmax(70px, 1fr));
+            }
+        }
+
+        /* Animation */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .profile-section, .badges-section, .activity-section {
+            animation: fadeIn 0.5s ease-out;
+        }
+
+        .badge-item {
+            animation: fadeIn 0.5s ease-out;
+            animation-delay: calc(var(--animation-order) * 0.1s);
+            opacity: 0;
+            animation-fill-mode: forwards;
+        }
+
+        /* Flames animation */
+        .flame {
+            position: absolute;
+            top: -30px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 24px;
+            color: #ff4500;
+            opacity: 0;
+            animation: flameAnimation 2s infinite;
+        }
+
+        @keyframes flameAnimation {
+            0% { opacity: 0; transform: translateX(-50%) translateY(0); }
+            50% { opacity: 1; transform: translateX(-50%) translateY(-10px); }
+            100% { opacity: 0; transform: translateX(-50%) translateY(-20px); }
+        }
+
+        /* Level badge animation */
+        .level-badge {
+            position: relative;
+            display: inline-block;
+            padding: 5px 10px;
+            background: linear-gradient(135deg, var(--primary-color), var(--accent-color));
+            color: white;
+            border-radius: 15px;
+            margin-left: 10px;
+            font-size: 14px;
+            font-weight: bold;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(98, 0, 238, 0.7); }
+            70% { box-shadow: 0 0 0 10px rgba(98, 0, 238, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(98, 0, 238, 0); }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <nav>
+            <a href="index.html" class="logo"><i class="fas fa-code"></i> CodeArena</a>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="challenges.html">Challenges</a></li>
+                <li><a href="leaderboard.html">Leaderboard</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="profile.html" class="active">Profile</a></li>
+            </ul>
+            <div class="hamburger">
+                <i class="fas fa-bars"></i>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Main Content -->
+    <div class="container">
+        <!-- Profile Section -->
+        <section class="profile-section">
+            <div class="profile-header">
+                <div class="profile-info">
+                    <div class="profile-avatar">
+                        <span id="avatar-initials">JS</span>
+                    </div>
+                    <div class="profile-name-info">
+                        <h1 id="display-name">John Smith</h1>
+                        <p class="username" id="display-username">@codemaster</p>
+                        <p id="display-level" class="level-badge">Level 7 <span class="flame">🔥</span></p>
+                    </div>
+                </div>
+                <button class="edit-profile-btn" id="edit-profile-btn">
+                    <i class="fas fa-edit"></i> Edit Profile
+                </button>
+            </div>
+
+            <div class="profile-content">
+                <div class="profile-stats">
+                    <h2>Stats & Progress</h2>
+                    <div class="stat-item">
+                        <span class="stat-label">Challenges Completed</span>
+                        <span class="stat-value">42</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">Current Streak</span>
+                        <span class="stat-value">7 days 🔥</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">Total XP</span>
+                        <span class="stat-value">3,450</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">Rank</span>
+                        <span class="stat-value">#124</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">Next Level</span>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 75%;"></div>
+                        </div>
+                        <span class="stat-value">75%</span>
+                    </div>
+                </div>
+
+                <div class="profile-details">
+                    <div class="details-heading">
+                        <h2>Personal Information</h2>
+                    </div>
+                    <!-- Display View -->
+                    <div class="display-view" id="display-view">
+                        <div class="detail-item">
+                            <div class="detail-label">Full Name</div>
+                            <div class="detail-value" id="display-fullname">John Smith</div>
+                        </div>
+                        <div class="detail-item">
+                            <div class="detail-label">Email</div>
+                            <div class="detail-value" id="display-email">john.smith@example.com</div>
+                        </div>
+                        <div class="detail-item">
+                            <div class="detail-label">Bio</div>
+                            <div class="detail-value" id="display-bio">Passionate developer with 3 years of experience in web development. Love solving algorithmic problems and participating in coding challenges.</div>
+                        </div>
+                        <div class="detail-item">
+                            <div class="detail-label">Location</div>
+                            <div class="detail-value" id="display-location">San Francisco, CA</div>
+                        </div>
+                        <div class="detail-item">
+                            <div class="detail-label">Joined</div>
+                            <div class="detail-value">March 10, 2025</div>
+                        </div>
+                    </div>
+
+                    <!-- Edit Form -->
+                    <div class="edit-form" id="edit-form">
+                        <div class="form-group">
+                            <label for="edit-fullname">Full Name</label>
+                            <input type="text" id="edit-fullname" value="John Smith">
+                        </div>
+                        <div class="form-group">
+                            <label for="edit-username">Username</label>
+                            <input type="text" id="edit-username" value="codemaster">
+                        </div>
+                        <div class="form-group">
+                            <label for="edit-email">Email</label>
+                            <input type="email" id="edit-email" value="john.smith@example.com">
+                        </div>
+                        <div class="form-group">
+                            <label for="edit-bio">Bio</label>
+                            <textarea id="edit-bio" rows="4">Passionate developer with 3 years of experience in web development. Love solving algorithmic problems and participating in coding challenges.</textarea>
+                        </div>
+                        <div class="form-group">
+                            <label for="edit-location">Location</label>
+                            <input type="text" id="edit-location" value="San Francisco, CA">
+                        </div>
+                        <div class="form-actions">
+                            <button class="cancel-btn" id="cancel-edit-btn">Cancel</button>
+                            <button class="save-btn" id="save-profile-btn">Save Changes</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Badges Section -->
+        <section class="badges-section">
+            <div class="badges-heading">
+                <h2>Badges & Achievements</h2>
+            </div>
+            <div class="badges-grid">
+                <div class="badge-item" style="--animation-order: 1">
+                    <div class="badge-icon">
+                        <i class="fas fa-fire"></i>
+                    </div>
+                    <div class="badge-name">Streak Master</div>
+                    <div class="badge-description">Completed challenges for 7 days in a row</div>
+                </div>
+                <div class="badge-item" style="--animation-order: 2">
+                    <div class="badge-icon">
+                        <i class="fas fa-code"></i>
+                    </div>
+                    <div class="badge-name">Algorithm Pro</div>
+                    <div class="badge-description">Solved 10 algorithm challenges</div>
+                </div>
+                <div class="badge-item" style="--animation-order: 3">
+                    <div class="badge-icon">
+                        <i class="fas fa-lightbulb"></i>
+                    </div>
+                    <div class="badge-name">Problem Solver</div>
+                    <div class="badge-description">Helped 5 other users with solutions</div>
+                </div>
+                <div class="badge-item" style="--animation-order: 4">
+                    <div class="badge-icon">
+                        <i class="fas fa-medal"></i>
+                    </div>
+                    <div class="badge-name">Top 10</div>
+                    <div class="badge-description">Ranked in the top 10 for a weekly challenge</div>
+                </div>
+                <div class="badge-item" style="--animation-order: 5">
+                    <div class="badge-icon">
+                        <i class="fas fa-rocket"></i>
+                    </div>
+                    <div class="badge-name">Quick Thinker</div>
+                    <div class="badge-description">Completed a challenge in under 5 minutes</div>
+                </div>
+                <div class="badge-item" style="--animation-order: 6">
+                    <div class="badge-icon">
+                        <i class="fas fa-unlock"></i>
+                    </div>
+                    <div class="badge-name">Locked</div>
+                    <div class="badge-description">Complete more challenges to unlock</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Recent Activity -->
+        <section class="activity-section">
+            <div class="activity-heading">
+                <h2>Recent Activity</h2>
+            </div>
+            <ul class="activity-list">
+                <li class="activity-item">
+                    <div class="activity-icon">
+                        <i class="fas fa-trophy"></i>
+                    </div>
+                    <div class="activity-content">
+                        <div class="activity-type">Completed "Binary Search Tree" challenge</div>
+                        <div class="activity-time">2 hours ago</div>
+                    </div>
+                </li>
+                <li class="activity-item">
+                    <div class="activity-icon">
+                        <i class="fas fa-comment"></i>
+                    </div>
+                    <div class="activity-content">
+                        <div class="activity-type">Commented on "Dynamic Programming" challenge</div>
+                        <div class="activity-time">Yesterday</div>
+                    </div>
+                </li>
+                <li class="activity-item">
+                    <div class="activity-icon">
+                        <i class="fas fa-medal"></i>
+                    </div>
+                    <div class="activity-content">
+                        <div class="activity-type">Earned "Algorithm Pro" badge</div>
+                        <div class="activity-time">2 days ago</div>
+                    </div>
+                </li>
+                <li class="activity-item">
+                    <div class="activity-icon">
+                        <i class="fas fa-code"></i>
+                    </div>
+                    <div class="activity-content">
+                        <div class="activity-type">Solved "Sorting Algorithms" challenge</div>
+                        <div class="activity-time">3 days ago</div>
+                    </div>
+                </li>
+                <li class="activity-item">
+                    <div class="activity-icon">
+                        <i class="fas fa-heart"></i>
+                    </div>
+                    <div class="activity-content">
+                        <div class="activity-type">Liked 3 solutions</div>
+                        <div class="activity-time">1 week ago</div>
+                    </div>
+                </li>
+            </ul>
+        </section>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <ul class="footer-links">
+                <li><a href="#">Privacy Policy</a></li>
+                <li><a href="#">Terms of Service</a></li>
+                <li><a href="#">Contact Us</a></li>
+                <li><a href="#">FAQ</a></li>
+            </ul>
+            <div class="social-links">
+                <a href="#"><i class="fab fa-github"></i></a>
+                <a href="#"><i class="fab fa-twitter"></i></a>
+                <a href="#"><i class="fab fa-linkedin"></i></a>
+                <a href="#"><i class="fab fa-discord"></i></a>
+            </div>
+            <p class="copyright">&copy; 2025 CodeArena. All rights reserved.</p>
+        </div>
+    </footer>
+
+        <script>
+            // Toggle mobile menu
+document.querySelector('.hamburger').addEventListener('click', function() {
+    document.querySelector('.nav-links').classList.toggle('active');
+});
+
+// Edit profile functionality
+const editProfileBtn = document.getElementById('edit-profile-btn');
+const cancelEditBtn = document.getElementById('cancel-edit-btn');
+const saveProfileBtn = document.getElementById('save-profile-btn');
+const displayView = document.getElementById('display-view');
+const editForm = document.getElementById('edit-form');
+
+// Display fields
+const displayName = document.getElementById('display-name');
+const displayUsername = document.getElementById('display-username');
+const displayFullname = document.getElementById('display-fullname');
+const displayEmail = document.getElementById('display-email');
+const displayBio = document.getElementById('display-bio');
+const displayLocation = document.getElementById('display-location');
+const avatarInitials = document.getElementById('avatar-initials');
+
+// Edit fields
+const editFullname = document.getElementById('edit-fullname');
+const editUsername = document.getElementById('edit-username');
+const editEmail = document.getElementById('edit-email');
+const editBio = document.getElementById('edit-bio');
+const editLocation = document.getElementById('edit-location');
+
+// Experience and language display fields (add these IDs to your profile.html)
+const displayExperience = document.getElementById('display-experience');
+const displayLanguage = document.getElementById('display-language');
+
+// Populate profile data from localStorage
+function populateProfileFromStorage() {
+    const userData = JSON.parse(localStorage.getItem('userData'));
+    if (userData) {
+        // Update display fields
+        if (userData.fullName) {
+            displayName.textContent = userData.fullName;
+            displayFullname.textContent = userData.fullName;
+            editFullname.value = userData.fullName;
+            
+            // Update initials for avatar
+            const nameParts = userData.fullName.split(' ');
+            if (nameParts.length > 1) {
+                avatarInitials.textContent = nameParts[0][0] + nameParts[1][0];
+            } else if (nameParts.length === 1) {
+                avatarInitials.textContent = nameParts[0].substring(0, 2).toUpperCase();
+            }
+        }
+        
+        if (userData.username) {
+            displayUsername.textContent = '@' + userData.username;
+            editUsername.value = userData.username;
+        }
+        
+        if (userData.email) {
+            displayEmail.textContent = userData.email;
+            editEmail.value = userData.email;
+        }
+        
+        // Set bio if available or use placeholder
+        if (userData.bio) {
+            displayBio.textContent = userData.bio;
+            editBio.value = userData.bio;
+        } else {
+            displayBio.textContent = 'No bio yet';
+            editBio.value = '';
+        }
+        
+        // Set location if available or use placeholder
+        if (userData.location) {
+            displayLocation.textContent = userData.location;
+            editLocation.value = userData.location;
+        } else {
+            displayLocation.textContent = 'Not specified';
+            editLocation.value = '';
+        }
+        
+        // Display experience and language from signup form
+        if (displayExperience && userData.experience) {
+            displayExperience.textContent = userData.experience;
+        }
+        
+        if (displayLanguage && userData.language) {
+            displayLanguage.textContent = userData.language;
+        }
+    }
+}
+
+// Load user data when page loads
+window.addEventListener('DOMContentLoaded', function() {
+    populateProfileFromStorage();
+});
+
+// Edit profile button click
+editProfileBtn.addEventListener('click', function() {
+    displayView.style.display = 'none';
+    editForm.classList.add('active');
+});
+
+// Cancel edit button click
+cancelEditBtn.addEventListener('click', function() {
+    displayView.style.display = 'block';
+    editForm.classList.remove('active');
+    
+    // Reset form fields to current values
+    populateProfileFromStorage();
+});
+
+// Save profile button click
+saveProfileBtn.addEventListener('click', function() {
+    // Get existing user data first to preserve other fields
+    const existingData = JSON.parse(localStorage.getItem('userData')) || {};
+    
+    // Update with new values
+    const updatedUserData = {
+        ...existingData,
+        fullName: editFullname.value,
+        username: editUsername.value,
+        email: editEmail.value,
+        bio: editBio.value,
+        location: editLocation.value
+    };
+    
+    // Save updated data to localStorage
+    localStorage.setItem('userData', JSON.stringify(updatedUserData));
+    
+    // Update display values
+    displayName.textContent = editFullname.value;
+    displayUsername.textContent = '@' + editUsername.value;
+    displayFullname.textContent = editFullname.value;
+    displayEmail.textContent = editEmail.value;
+    displayBio.textContent = editBio.value || 'No bio yet';
+    displayLocation.textContent = editLocation.value || 'Not specified';
+    
+    // Update avatar initials
+    const nameParts = editFullname.value.split(' ');
+    if (nameParts.length > 1) {
+        avatarInitials.textContent = nameParts[0][0] + nameParts[1][0];
+    } else if (nameParts.length === 1) {
+        avatarInitials.textContent = nameParts[0].substring(0, 2).toUpperCase();
+    }
+    
+    // Hide form, show display view
+    displayView.style.display = 'block';
+    editForm.classList.remove('active');
+    
+    // Show success message
+    alert('Profile updated successfully!');
+});
+
+// Badge animation
+document.querySelectorAll('.badge-item').forEach(badge => {
+    badge.addEventListener('mouseenter', function() {
+        this.style.transform = 'translateY(-10px)';
+    });
+    
+    badge.addEventListener('mouseleave', function() {
+        this.style.transform = 'translateY(0)';
+    });
+});
+
+// Initialize animations
+document.addEventListener('DOMContentLoaded', function() {
+    // Set a small delay before starting animations
+    setTimeout(() => {
+        document.querySelectorAll('.badge-item').forEach((badge, index) => {
+            badge.style.setProperty('--animation-order', index + 1);
+        });
+    }, 500);
+});
+    </script>
+    </body>
+    </html>

@@ -1,0 +1,957 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign Up - CodeArena</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        :root {
+            --primary: #6C63FF;
+            --primary-dark: #5A52D5;
+            --secondary: #FF6584;
+            --dark: #2A2A2A;
+            --light: #F9F9F9;
+            --gray: #888888;
+            --success: #4CAF50;
+            --beginner: #4CAF50;
+            --intermediate: #FF9800;
+            --advanced: #F44336;
+        }
+
+        body {
+            background-color: var(--light);
+            color: var(--dark);
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 5%;
+            background-color: white;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            font-weight: 700;
+            font-size: 1.5rem;
+            color: var(--dark);
+        }
+
+        .code-brackets {
+            color: var(--primary);
+            margin-right: 0.5rem;
+            font-family: 'Roboto Mono', monospace;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover, .nav-links a.active {
+            color: var(--primary);
+        }
+
+        .auth-buttons {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .btn {
+            padding: 0.5rem 1.5rem;
+            border-radius: 5px;
+            font-weight: 500;
+            cursor: pointer;
+            text-decoration: none;
+            transition: all 0.3s;
+            display: inline-block;
+        }
+
+        .btn-primary {
+            background-color: var(--primary);
+            color: white;
+            border: none;
+        }
+
+        .btn-primary:hover {
+            background-color: var(--primary-dark);
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            color: var(--primary);
+            border: 2px solid var(--primary);
+        }
+
+        .btn-outline:hover {
+            background-color: var(--primary);
+            color: white;
+        }
+
+        .hamburger {
+            display: none;
+            cursor: pointer;
+        }
+
+        .bar {
+            width: 25px;
+            height: 3px;
+            background-color: var(--dark);
+            margin: 5px 0;
+            transition: all 0.3s;
+        }
+
+        .bar.active:nth-child(1) {
+            transform: rotate(-45deg) translate(-5px, 6px);
+        }
+        
+        .bar.active:nth-child(2) {
+            opacity: 0;
+        }
+        
+        .bar.active:nth-child(3) {
+            transform: rotate(45deg) translate(-5px, -6px);
+        }
+
+        .signup-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: calc(100vh - 76px);
+            padding: 2rem;
+        }
+
+        .signup-form-container {
+            background-color: white;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+            border-radius: 10px;
+            width: 100%;
+            max-width: 500px;
+            padding: 2.5rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .signup-form-container::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+        }
+
+        .form-title {
+            font-size: 1.8rem;
+            margin-bottom: 1.5rem;
+            color: var(--dark);
+            text-align: center;
+        }
+
+        .form-subtitle {
+            text-align: center;
+            color: var(--gray);
+            margin-bottom: 2rem;
+        }
+
+        .form-columns {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-columns .form-group {
+            margin-bottom: 1rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+            color: var(--dark);
+        }
+
+        .form-group input, .form-group select {
+            width: 100%;
+            padding: 0.8rem 1rem;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 1rem;
+            transition: border 0.3s;
+        }
+
+        .form-group input:focus, .form-group select:focus {
+            border-color: var(--primary);
+            outline: none;
+        }
+
+        .input-icon-wrapper {
+            position: relative;
+        }
+
+        .input-icon {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            right: 1rem;
+            color: var(--gray);
+            cursor: pointer;
+        }
+
+        .terms-checkbox {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 1.5rem;
+            gap: 0.5rem;
+        }
+
+        .terms-checkbox input {
+            margin-top: 0.25rem;
+            accent-color: var(--primary);
+        }
+
+        .terms-checkbox label {
+            font-size: 0.9rem;
+            color: var(--gray);
+        }
+
+        .terms-checkbox label a {
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .signup-btn {
+            width: 100%;
+            padding: 0.8rem;
+            font-size: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .social-signup {
+            text-align: center;
+        }
+
+        .social-signup p {
+            margin-bottom: 1rem;
+            color: var(--gray);
+            position: relative;
+        }
+
+        .social-signup p::before,
+        .social-signup p::after {
+            content: "";
+            position: absolute;
+            top: 50%;
+            width: 35%;
+            height: 1px;
+            background-color: #ddd;
+        }
+
+        .social-signup p::before {
+            left: 0;
+        }
+
+        .social-signup p::after {
+            right: 0;
+        }
+
+        .social-icons {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .social-icon {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: var(--light);
+            color: var(--dark);
+            font-size: 1.2rem;
+            transition: all 0.3s;
+        }
+
+        .social-icon:hover {
+            background-color: var(--primary);
+            color: white;
+        }
+
+        .login-link {
+            text-align: center;
+            margin-top: 1rem;
+        }
+
+        .login-link a {
+            color: var(--primary);
+            font-weight: 500;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .login-link a:hover {
+            color: var(--primary-dark);
+        }
+
+        .signup-graphics {
+            position: absolute;
+            color: var(--primary);
+            opacity: 0.05;
+            font-family: 'Roboto Mono', monospace;
+            font-size: 1.2rem;
+            pointer-events: none;
+            user-select: none;
+        }
+
+        .password-requirements {
+            background-color: var(--light);
+            padding: 1rem;
+            border-radius: 5px;
+            margin-top: 0.5rem;
+            font-size: 0.85rem;
+        }
+
+        .requirement {
+            margin-bottom: 0.3rem;
+            display: flex;
+            align-items: center;
+            color: var(--gray);
+        }
+
+        .requirement i {
+            margin-right: 0.5rem;
+        }
+
+        .requirement.valid {
+            color: var(--success);
+        }
+
+        .progress-container {
+            width: 100%;
+            background-color: #eee;
+            border-radius: 10px;
+            height: 10px;
+            margin-top: 0.5rem;
+        }
+
+        .progress-bar {
+            height: 10px;
+            border-radius: 10px;
+            transition: width 0.3s, background-color 0.3s;
+        }
+
+        .password-strength {
+            font-size: 0.8rem;
+            margin-top: 0.3rem;
+        }
+
+        .step-indicator {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 2rem;
+        }
+
+        .step {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            background-color: #eee;
+            color: var(--gray);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 0.8rem;
+            font-weight: 600;
+            margin: 0 0.5rem;
+            position: relative;
+        }
+
+        .step.active {
+            background-color: var(--primary);
+            color: white;
+        }
+
+        .step.completed {
+            background-color: var(--success);
+            color: white;
+        }
+
+        .step:not(:last-child)::after {
+            content: "";
+            position: absolute;
+            width: 100%;
+            height: 2px;
+            background-color: #eee;
+            top: 50%;
+            left: 100%;
+            transform: translateY(-50%);
+        }
+
+        .nav-menu-mobile {
+            position: fixed;
+            top: 76px;
+            left: 0;
+            width: 100%;
+            background-color: white;
+            padding: 1rem;
+            box-shadow: 0 5px 10px rgba(0, 0, 0, 0.1);
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            transform: translateY(-150%);
+            opacity: 0;
+            transition: all 0.3s;
+            z-index: 99;
+        }
+
+        .nav-menu-mobile.active {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        .nav-menu-mobile a {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 500;
+            padding: 0.5rem 0;
+            border-bottom: 1px solid #eee;
+        }
+
+        .nav-menu-mobile a:last-child {
+            border-bottom: none;
+        }
+
+        .nav-menu-mobile a:hover {
+            color: var(--primary);
+        }
+
+        .mobile-auth {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .mobile-auth .btn {
+            flex: 1;
+            text-align: center;
+        }
+
+        footer {
+            background-color: var(--dark);
+            color: white;
+            padding: 2rem 5%;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            margin-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 0.9rem;
+            color: var(--gray);
+        }
+
+        @media (max-width: 992px) {
+            .nav-links, .auth-buttons {
+                display: none;
+            }
+
+            .hamburger {
+                display: block;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .signup-form-container {
+                padding: 2rem 1.5rem;
+            }
+            
+            .form-columns {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Form step animations */
+        .form-step {
+            display: none;
+        }
+
+        .form-step.active {
+            display: block;
+            animation: fadeIn 0.5s forwards;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .pulse {
+            animation: pulse 1.5s infinite;
+        }
+
+        @keyframes pulse {
+            0% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.05);
+            }
+            100% {
+                transform: scale(1);
+            }
+        }
+
+        /* Loading animation */
+        .loading-dots {
+            display: inline-flex;
+            align-items: center;
+        }
+
+        .dot {
+            width: 8px;
+            height: 8px;
+            background-color: white;
+            border-radius: 50%;
+            margin: 0 3px;
+            opacity: 0;
+            animation: dotFade 1.4s infinite;
+        }
+
+        .dot:nth-child(2) {
+            animation-delay: 0.2s;
+        }
+
+        .dot:nth-child(3) {
+            animation-delay: 0.4s;
+        }
+
+        @keyframes dotFade {
+            0%, 100% {
+                opacity: 0;
+            }
+            50% {
+                opacity: 1;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="logo">
+            <span class="code-brackets">&lt;/&gt;</span>
+            <span>CodeArena</span>
+        </div>
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="challenges.html">Challenges</a>
+            <a href="leaderboard.html">Leaderboard</a>
+            <a href="profile.html">Profile</a>
+            <a href="about.html">About</a>
+        </div>
+        <div class="auth-buttons">
+            <a href="login.html" class="btn btn-outline">Login</a>
+            <a href="signup.html" class="btn btn-primary active">Sign Up</a>
+        </div>
+        <div class="hamburger">
+            <div class="bar"></div>
+            <div class="bar"></div>
+            <div class="bar"></div>
+        </div>
+    </nav>
+
+    <div class="nav-menu-mobile">
+        <a href="index.html">Home</a>
+        <a href="challenges.html">Challenges</a>
+        <a href="leaderboard.html">Leaderboard</a>
+        <a href="profile.html">Profile</a>
+        <a href="about.html">About</a>
+        <div class="mobile-auth">
+            <a href="login.html" class="btn btn-outline">Login</a>
+            <a href="signup.html" class="btn btn-primary">Sign Up</a>
+        </div>
+    </div>
+
+    <section class="signup-container">
+        <div class="signup-form-container">
+            <span class="signup-graphics">&lt;code&gt;</span>
+            <span class="signup-graphics">while(true)</span>
+            <span class="signup-graphics">function()</span>
+            <span class="signup-graphics">&lt;/code&gt;</span>
+            
+            <h2 class="form-title">Join the Arena</h2>
+            <p class="form-subtitle">Create your coder profile and start conquering challenges</p>
+            
+            <div class="step-indicator">
+                <div class="step active" data-step="1">1</div>
+                <div class="step" data-step="2">2</div>
+                <div class="step" data-step="3">3</div>
+            </div>
+            
+            <form id="signup-form">
+                <!-- Step 1: Basic Info -->
+                <div class="form-step active" id="step-1">
+                    <div class="form-columns">
+                        <div class="form-group">
+                            <label for="firstname">First Name</label>
+                            <input type="text" id="firstname" name="firstname" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="lastname">Last Name</label>
+                            <input type="text" id="lastname" name="lastname" required>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email Address</label>
+                        <div class="input-icon-wrapper">
+                            <input type="email" id="email" name="email" required>
+                            <i class="fas fa-envelope input-icon"></i>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="username">Username</label>
+                        <div class="input-icon-wrapper">
+                            <input type="text" id="username" name="username" required>
+                            <i class="fas fa-user input-icon"></i>
+                        </div>
+                    </div>
+                    <button type="button" class="btn btn-primary next-step" data-next="2">Continue</button>
+                </div>
+                
+                <!-- Step 2: Password -->
+                <div class="form-step" id="step-2">
+                    <div class="form-group">
+                        <label for="password">Password</label>
+                        <div class="input-icon-wrapper">
+                            <input type="password" id="password" name="password" required>
+                            <i class="fas fa-eye-slash toggle-password input-icon"></i>
+                        </div>
+                        <div class="progress-container">
+                            <div class="progress-bar" id="password-strength-bar"></div>
+                        </div>
+                        <div class="password-strength" id="password-strength-text">Password strength</div>
+                        <div class="password-requirements">
+                            <div class="requirement" id="length"><i class="fas fa-circle"></i> At least 8 characters</div>
+                            <div class="requirement" id="uppercase"><i class="fas fa-circle"></i> At least 1 uppercase letter</div>
+                            <div class="requirement" id="lowercase"><i class="fas fa-circle"></i> At least 1 lowercase letter</div>
+                            <div class="requirement" id="number"><i class="fas fa-circle"></i> At least 1 number</div>
+                            <div class="requirement" id="special"><i class="fas fa-circle"></i> At least 1 special character</div>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="confirm-password">Confirm Password</label>
+                        <div class="input-icon-wrapper">
+                            <input type="password" id="confirm-password" name="confirm-password" required>
+                            <i class="fas fa-eye-slash toggle-password input-icon"></i>
+                        </div>
+                    </div>
+                    <div class="form-buttons">
+                        <button type="button" class="btn btn-outline prev-step" data-prev="1">Back</button>
+                        <button type="button" class="btn btn-primary next-step" data-next="3">Continue</button>
+                    </div>
+                </div>
+                
+                <!-- Step 3: Preferences -->
+                <div class="form-step" id="step-3">
+                    <div class="form-group">
+                        <label for="coding-experience">Coding Experience</label>
+                        <select id="coding-experience" name="coding-experience" required>
+                            <option value="" disabled selected>Select your level</option>
+                            <option value="beginner">Beginner (0-1 years)</option>
+                            <option value="intermediate">Intermediate (1-3 years)</option>
+                            <option value="advanced">Advanced (3-5 years)</option>
+                            <option value="expert">Expert (5+ years)</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="languages">Preferred Languages</label>
+                        <select id="languages" name="languages" required>
+                            <option value="" disabled selected>Select your primary language</option>
+                            <option value="javascript">JavaScript</option>
+                            <option value="python">Python</option>
+                            <option value="java">Java</option>
+                            <option value="cpp">C++</option>
+                            <option value="csharp">C#</option>
+                            <option value="go">Go</option>
+                            <option value="rust">Rust</option>
+                            <option value="other">Other</option>
+                        </select>
+                    </div>
+                    <div class="terms-checkbox">
+                        <input type="checkbox" id="terms" name="terms" required>
+                        <label for="terms">I agree to the <a href="#">Terms of Service</a> and <a href="#">Privacy Policy</a></label>
+                    </div>
+                    <div class="form-buttons">
+                        <button type="button" class="btn btn-outline prev-step" data-prev="2">Back</button>
+                        <button type="submit" class="btn btn-primary signup-btn">Create Account</button>
+                    </div>
+                </div>
+            </form>
+            
+            <div class="social-signup">
+                <p>Or sign up with</p>
+                <div class="social-icons">
+                    <a href="#" class="social-icon"><i class="fab fa-google"></i></a>
+                    <a href="#" class="social-icon"><i class="fab fa-github"></i></a>
+                    <a href="#" class="social-icon"><i class="fab fa-linkedin"></i></a>
+                </div>
+            </div>
+            
+            <div class="login-link">
+                Already have an account? <a href="login.html">Login</a>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-bottom">
+            <p>&copy; 2025 CodeArena. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile menu toggle
+const hamburger = document.querySelector('.hamburger');
+const navMenuMobile = document.querySelector('.nav-menu-mobile');
+
+hamburger.addEventListener('click', () => {
+    navMenuMobile.classList.toggle('active');
+    
+    // Animate hamburger to X
+    const bars = document.querySelectorAll('.bar');
+    bars.forEach(bar => bar.classList.toggle('active'));
+});
+
+// Multi-step form handling
+const steps = document.querySelectorAll('.form-step');
+const stepIndicators = document.querySelectorAll('.step');
+const nextButtons = document.querySelectorAll('.next-step');
+const prevButtons = document.querySelectorAll('.prev-step');
+
+// Next step button click
+nextButtons.forEach(button => {
+    button.addEventListener('click', () => {
+        const currentStep = button.closest('.form-step');
+        const nextStepNum = button.dataset.next;
+        const nextStep = document.getElementById(`step-${nextStepNum}`);
+        
+        // Basic validation
+        const inputs = currentStep.querySelectorAll('input[required], select[required]');
+        let isValid = true;
+        
+        inputs.forEach(input => {
+            if (!input.value) {
+                isValid = false;
+                input.style.borderColor = 'var(--advanced)';
+                input.addEventListener('input', () => {
+                    input.style.borderColor = '';
+                }, { once: true });
+            }
+        });
+        
+        if (!isValid) return;
+        
+        // Animate transition
+        currentStep.classList.remove('active');
+        nextStep.classList.add('active');
+        
+        // Update step indicators
+        stepIndicators.forEach(step => {
+            if (parseInt(step.dataset.step) < nextStepNum) {
+                step.classList.remove('active');
+                step.classList.add('completed');
+                step.innerHTML = '<i class="fas fa-check"></i>';
+            } else if (parseInt(step.dataset.step) == nextStepNum) {
+                step.classList.add('active');
+            } else {
+                step.classList.remove('active', 'completed');
+            }
+        });
+    });
+});
+
+// Previous step button click
+prevButtons.forEach(button => {
+    button.addEventListener('click', () => {
+        const currentStep = button.closest('.form-step');
+        const prevStepNum = button.dataset.prev;
+        const prevStep = document.getElementById(`step-${prevStepNum}`);
+        
+        // Animate transition
+        currentStep.classList.remove('active');
+        prevStep.classList.add('active');
+        
+        // Update step indicators
+        stepIndicators.forEach(step => {
+            if (parseInt(step.dataset.step) == prevStepNum) {
+                step.classList.add('active');
+                step.innerHTML = prevStepNum;
+            } else if (parseInt(step.dataset.step) > prevStepNum) {
+                step.classList.remove('active', 'completed');
+                step.innerHTML = step.dataset.step;
+            }
+        });
+    });
+});
+
+// Password visibility toggle
+const togglePasswordButtons = document.querySelectorAll('.toggle-password');
+togglePasswordButtons.forEach(button => {
+    button.addEventListener('click', () => {
+        const input = button.parentElement.querySelector('input');
+        const type = input.getAttribute('type') === 'password' ? 'text' : 'password';
+        input.setAttribute('type', type);
+        button.classList.toggle('fa-eye');
+        button.classList.toggle('fa-eye-slash');
+    });
+});
+
+// Password strength checker
+const passwordInput = document.getElementById('password');
+const strengthBar = document.getElementById('password-strength-bar');
+const strengthText = document.getElementById('password-strength-text');
+const requirements = {
+    length: document.getElementById('length'),
+    uppercase: document.getElementById('uppercase'),
+    lowercase: document.getElementById('lowercase'),
+    number: document.getElementById('number'),
+    special: document.getElementById('special')
+};
+
+passwordInput.addEventListener('input', () => {
+    const password = passwordInput.value;
+    let strength = 0;
+    
+    // Check requirements
+    const hasLength = password.length >= 8;
+    const hasUppercase = /[A-Z]/.test(password);
+    const hasLowercase = /[a-z]/.test(password);
+    const hasNumber = /[0-9]/.test(password);
+    const hasSpecial = /[^A-Za-z0-9]/.test(password);
+    
+    // Update requirement indicators
+    updateRequirement(requirements.length, hasLength);
+    updateRequirement(requirements.uppercase, hasUppercase);
+    updateRequirement(requirements.lowercase, hasLowercase);
+    updateRequirement(requirements.number, hasNumber);
+    updateRequirement(requirements.special, hasSpecial);
+    
+    // Calculate strength
+    if (hasLength) strength += 20;
+    if (hasUppercase) strength += 20;
+    if (hasLowercase) strength += 20;
+    if (hasNumber) strength += 20;
+    if (hasSpecial) strength += 20;
+    
+    // Update strength bar
+    strengthBar.style.width = `${strength}%`;
+    
+    // Set color based on strength
+    if (strength <= 40) {
+        strengthBar.style.backgroundColor = 'var(--advanced)';
+        strengthText.textContent = 'Weak';
+        strengthText.style.color = 'var(--advanced)';
+    } else if (strength <= 80) {
+        strengthBar.style.backgroundColor = 'var(--intermediate)';
+        strengthText.textContent = 'Medium';
+        strengthText.style.color = 'var(--intermediate)';
+    } else {
+        strengthBar.style.backgroundColor = 'var(--beginner)';
+        strengthText.textContent = 'Strong';
+        strengthText.style.color = 'var(--beginner)';
+    }
+});
+
+function updateRequirement(element, isValid) {
+    if (isValid) {
+        element.classList.add('valid');
+        element.querySelector('i').className = 'fas fa-check-circle';
+    } else {
+        element.classList.remove('valid');
+        element.querySelector('i').className = 'fas fa-circle';
+    }
+}
+
+// Form submission
+const form = document.getElementById('signup-form');
+form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    
+    const submitButton = form.querySelector('button[type="submit"]');
+    const originalText = submitButton.innerHTML;
+    
+    // Show loading state
+    submitButton.disabled = true;
+    submitButton.innerHTML = 'Creating Account <div class="loading-dots"><div class="dot"></div><div class="dot"></div><div class="dot"></div></div>';
+    
+    // Collect form data
+    const firstName = document.getElementById('firstname').value;
+    const lastName = document.getElementById('lastname').value;
+    const fullName = `${firstName} ${lastName}`;
+    const email = document.getElementById('email').value;
+    const username = document.getElementById('username').value;
+    const experience = document.getElementById('coding-experience').value;
+    const language = document.getElementById('languages').value;
+    
+    // Save user data to localStorage
+    const userData = {
+        firstName: firstName,
+        lastName: lastName,
+        fullName: fullName,
+        email: email,
+        username: username,
+        experience: experience,
+        language: language,
+        bio: '', // Default empty bio for new users
+        location: '' // Default empty location for new users
+    };
+    
+    localStorage.setItem('userData', JSON.stringify(userData));
+    
+    // Simulate form submission (in a real app, this would be an API call)
+    setTimeout(() => {
+        // Redirect to profile page
+        window.location.href = 'profile.html';
+    }, 2000);
+});
+
+    </script>
+</body>
+</html>

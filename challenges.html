@@ -1,0 +1,1975 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CodeArena - Challenges</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #6200EA;
+            --primary-light: #7c4dff;
+            --primary-dark: #5000d6;
+            --secondary-color: #03DAC6;
+            --secondary-light: #18ffff;
+            --secondary-dark: #00b3a4;
+            --accent-color: #FF4081;
+            --accent-light: #ff80ab;
+            --accent-dark: #f50057;
+            --bg-dark: #121212;
+            --bg-darker: #0A0A0A;
+            --bg-card: #1E1E1E;
+            --bg-card-hover: #2d2d2d;
+            --text-light: #FFFFFF;
+            --text-gray: #B0B0B0;
+            --success: #4CAF50;
+            --warning: #FFC107;
+            --danger: #F44336;
+            --info: #2196F3;
+            
+            --anim-duration: 0.3s;
+            --shadow-sm: 0 2px 5px rgba(0, 0, 0, 0.2);
+            --shadow-md: 0 4px 10px rgba(0, 0, 0, 0.3);
+            --shadow-lg: 0 10px 20px rgba(0, 0, 0, 0.4);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-light);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 5%;
+            background-color: rgba(18, 18, 18, 0.95);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: var(--shadow-sm);
+            transition: all var(--anim-duration) ease;
+        }
+
+        .navbar.scrolled {
+            padding: 0.7rem 5%;
+            background-color: rgba(10, 10, 10, 0.98);
+            box-shadow: var(--shadow-md);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            font-size: 1.5rem;
+            font-weight: 700;
+            text-decoration: none;
+            color: var(--text-light);
+        }
+
+        .logo:hover .code-brackets {
+            transform: rotate(10deg);
+        }
+
+        .code-brackets {
+            color: var(--secondary-color);
+            margin-right: 0.5rem;
+            transition: transform 0.3s ease;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 1.5rem;
+        }
+
+        .nav-links a {
+            color: var(--text-light);
+            text-decoration: none;
+            font-weight: 500;
+            transition: all var(--anim-duration);
+            position: relative;
+            padding: 0.5rem 0;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            background-color: var(--secondary-color);
+            bottom: 0;
+            left: 0;
+            transition: width var(--anim-duration) ease;
+        }
+
+        .nav-links a:hover {
+            color: var (--secondary-color);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .nav-links a.active {
+            color: var(--secondary-color);
+        }
+
+        .nav-links a.active::after {
+            width: 100%;
+            height: 3px;
+        }
+
+        .auth-buttons {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .btn {
+            padding: 0.5rem 1.2rem;
+            border-radius: 4px;
+            font-weight: 500;
+            text-decoration: none;
+            transition: all var(--anim-duration);
+            cursor: pointer;
+            border: none;
+            font-size: 0.9rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            background-color: rgba(255, 255, 255, 0.2);
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+
+        .btn:active::after {
+            width: 300px;
+            height: 300px;
+        }
+
+        .btn-primary {
+            background-color: var(--primary-color);
+            color: white;
+            box-shadow: 0 2px 5px rgba(98, 0, 234, 0.3);
+        }
+
+        .btn-primary:hover {
+            background-color: var(--primary-light);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 10px rgba(98, 0, 234, 0.4);
+        }
+
+        .btn-secondary {
+            background-color: var(--secondary-color);
+            color: var(--bg-dark);
+            box-shadow: 0 2px 5px rgba(3, 218, 198, 0.3);
+        }
+
+        .btn-secondary:hover {
+            background-color: var(--secondary-light);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 10px rgba(3, 218, 198, 0.4);
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            color: var(--text-light);
+            border: 1px solid var(--text-light);
+        }
+
+        .btn-outline:hover {
+            border-color: var(--secondary-color);
+            color: var(--secondary-color);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 10px rgba(3, 218, 198, 0.2);
+        }
+
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+            z-index: 1002;
+        }
+
+        .bar {
+            width: 25px;
+            height: 3px;
+            background-color: white;
+            margin: 3px 0;
+            border-radius: 2px;
+            transition: 0.4s;
+        }
+
+        .hamburger.active .bar:nth-child(1) {
+            transform: rotate(-45deg) translate(-5px, 6px);
+        }
+
+        .hamburger.active .bar:nth-child(2) {
+            opacity: 0;
+        }
+
+        .hamburger.active .bar:nth-child(3) {
+            transform: rotate(45deg) translate(-5px, -6px);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem 1rem;
+            animation: fadeIn 0.6s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .page-header {
+            text-align: center;
+            margin-bottom: 2.5rem;
+            animation: slideDown 0.8s ease;
+        }
+
+        @keyframes slideDown {
+            from { opacity: 0; transform: translateY(-30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .page-title {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            font-weight: 700;
+        }
+
+        .page-subtitle {
+            color: var(--text-gray);
+            max-width: 700px;
+            margin: 0 auto;
+            line-height: 1.6;
+        }
+
+        .highlight {
+            color: var(--secondary-color);
+            position: relative;
+            display: inline-block;
+        }
+
+        .highlight::after {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 30%;
+            background-color: rgba(3, 218, 198, 0.2);
+            bottom: 0;
+            left: 0;
+            z-index: -1;
+            border-radius: 2px;
+        }
+
+        .filters-container {
+            margin-bottom: 2.5rem;
+            background-color: var(--bg-card);
+            border-radius: 10px;
+            box-shadow: var(--shadow-sm);
+            padding: 1.5rem;
+            animation: fadeIn 0.8s ease;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .filters-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .filters-title {
+            font-size: 1.25rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .filters-title i {
+            color: var(--secondary-color);
+        }
+
+        .filters-toggle {
+            background: none;
+            border: none;
+            color: var(--text-light);
+            cursor: pointer;
+            font-size: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: color var(--anim-duration);
+        }
+
+        .filters-toggle:hover {
+            color: var(--secondary-color);
+        }
+
+        .filters-toggle i {
+            transition: transform var(--anim-duration);
+        }
+
+        .filters-toggle.collapsed i {
+            transform: rotate(180deg);
+        }
+
+        .filters-body {
+            transition: max-height 0.4s ease, opacity 0.3s ease;
+            max-height: 500px;
+            overflow: hidden;
+            opacity: 1;
+        }
+
+        .filters-body.collapsed {
+            max-height: 0;
+            opacity: 0;
+        }
+
+        .filters-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .filter-group {
+            flex: 1;
+            min-width: 200px;
+        }
+
+        .filter-label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: var(--text-gray);
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+
+        .filter-select {
+            width: 100%;
+            background-color: rgba(255, 255, 255, 0.1);
+            color: var(--text-light);
+            padding: 0.7rem 1rem;
+            border-radius: 4px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            outline: none;
+            appearance: none;
+            background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+            background-repeat: no-repeat;
+            background-position: right 0.7rem center;
+            background-size: 1em;
+            cursor: pointer;
+            transition: border-color var(--anim-duration), box-shadow var(--anim-duration);
+        }
+
+        .filter-select:focus {
+            border-color: var(--secondary-color);
+            box-shadow: 0 0 0 2px rgba(3, 218, 198, 0.2);
+        }
+
+        .checkbox-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+            margin-top: 0.5rem;
+        }
+
+        .checkbox-label {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            cursor: pointer;
+            padding: 0.35rem 0.75rem;
+            border-radius: 4px;
+            background-color: rgba(255, 255, 255, 0.05);
+            transition: all var(--anim-duration);
+            font-size: 0.9rem;
+        }
+
+        .checkbox-label:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+        }
+
+        .checkbox-input {
+            display: none;
+        }
+
+        .checkbox-input:checked + .checkbox-label {
+            background-color: rgba(3, 218, 198, 0.2);
+            color: var(--secondary-color);
+        }
+
+        .checkbox-custom {
+            width: 18px;
+            height: 18px;
+            border: 2px solid var(--text-gray);
+            border-radius: 3px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            transition: all var(--anim-duration);
+            flex-shrink: 0;
+        }
+
+        .checkbox-input:checked + .checkbox-label .checkbox-custom {
+            border-color: var(--secondary-color);
+            background-color: var(--secondary-color);
+        }
+
+        .checkbox-input:checked + .checkbox-label .checkbox-custom::after {
+            content: '\f00c';
+            font-family: 'Font Awesome 5 Free';
+            font-weight: 900;
+            font-size: 0.7rem;
+            color: var(--bg-dark);
+        }
+
+        .search-container {
+            position: relative;
+            margin-bottom: 2rem;
+        }
+
+        .search-input {
+            width: 100%;
+            padding: 0.8rem 1rem 0.8rem 3rem;
+            border-radius: 8px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            background-color: rgba(255, 255, 255, 0.05);
+            color: var(--text-light);
+            font-size: 1rem;
+            transition: all var(--anim-duration);
+            outline: none;
+        }
+
+        .search-input:focus {
+            border-color: var(--secondary-color);
+            box-shadow: 0 0 0 3px rgba(3, 218, 198, 0.2);
+            background-color: rgba(255, 255, 255, 0.08);
+        }
+
+        .search-icon {
+            position: absolute;
+            left: 1rem;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-gray);
+            transition: color var(--anim-duration);
+        }
+
+        .search-input:focus + .search-icon {
+            color: var(--secondary-color);
+        }
+
+        .filter-actions {
+            display: flex;
+            justify-content: flex-end;
+            gap: 1rem;
+        }
+
+        .challenges-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 3rem;
+        }
+
+        .challenge-card {
+            background-color: var(--bg-card);
+            border-radius: 10px;
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            transition: all var(--anim-duration);
+            transform: translateY(0);
+            box-shadow: var(--shadow-sm);
+            position: relative;
+        }
+
+        .challenge-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-md);
+            background-color: var(--bg-card-hover);
+        }
+
+        .card-badge {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            padding: 0.25rem 0.75rem;
+            border-radius: 100px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .badge-easy {
+            background-color: rgba(76, 175, 80, 0.2);
+            color: var(--success);
+        }
+
+        .badge-medium {
+            background-color: rgba(255, 193, 7, 0.2);
+            color: var(--warning);
+        }
+
+        .badge-hard {
+            background-color: rgba(244, 67, 54, 0.2);
+            color: var(--danger);
+        }
+
+        .premium-badge {
+            position: absolute;
+            top: 1rem;
+            left: 1rem;
+            padding: 0.25rem 0.75rem;
+            border-radius: 100px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            background: linear-gradient(135deg, #ffd700, #ff9500);
+            color: #000;
+            display: flex;
+            align-items: center;
+            gap: 0.3rem;
+        }
+
+        .challenge-img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            object-position: center;
+            transition: transform 0.5s ease;
+        }
+
+        .challenge-card:hover .challenge-img {
+            transform: scale(1.05);
+        }
+
+        .challenge-content {
+            padding: 1.5rem;
+        }
+
+        .challenge-title {
+            font-size: 1.2rem;
+            margin-bottom: 0.75rem;
+            font-weight: 600;
+            line-height: 1.4;
+        }
+
+        .challenge-desc {
+            color: var(--text-gray);
+            font-size: 0.9rem;
+            margin-bottom: 1.25rem;
+            line-height: 1.6;
+        }
+
+        .challenge-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.85rem;
+            color: var(--text-gray);
+        }
+
+        .meta-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .meta-item i {
+            color: var(--secondary-color);
+        }
+
+        .challenge-footer {
+            padding: 1rem 1.5rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .tech-tags {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .tech-tag {
+            padding: 0.25rem 0.6rem;
+            background-color: rgba(255, 255, 255, 0.08);
+            color: var(--text-light);
+            border-radius: 4px;
+            font-size: 0.8rem;
+        }
+
+        .users-solved {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.85rem;
+            color: var(--text-gray);
+        }
+
+        .pagination {
+            display: flex;
+            justify-content: center;
+            gap: 0.5rem;
+            margin-top: 2rem;
+        }
+
+        .page-btn {
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 8px;
+            background-color: var(--bg-card);
+            color: var(--text-light);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            cursor: pointer;
+            transition: all var(--anim-duration);
+        }
+
+        .page-btn:hover {
+            background-color: var(--bg-card-hover);
+            border-color: var(--secondary-color);
+        }
+
+        .page-btn.active {
+            background-color: var(--secondary-color);
+            color: var(--bg-dark);
+            border-color: var(--secondary-color);
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 3rem 1rem;
+            background-color: var(--bg-card);
+            border-radius: 10px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .empty-icon {
+            font-size: 3rem;
+            margin-bottom: 1.5rem;
+            color: var(--text-gray);
+        }
+
+        .empty-title {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            font-weight: 600;
+        }
+
+        .empty-message {
+            color: var(--text-gray);
+            max-width: 500px;
+            margin: 0 auto;
+            margin-bottom: 1.5rem;
+        }
+
+        @media (max-width: 992px) {
+            .filters-row {
+                flex-direction: column;
+                gap: 1rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hamburger {
+                display: flex;
+            }
+
+            .nav-links, .auth-buttons {
+                display: none;
+            }
+
+            .mobile-menu {
+                position: fixed;
+                top: 0;
+                right: -100%;
+                width: 80%;
+                max-width: 320px;
+                height: 100vh;
+                background-color: var(--bg-darker);
+                padding: 5rem 2rem 2rem;
+                z-index: 1001;
+                transition: right 0.4s ease;
+                display: flex;
+                flex-direction: column;
+                justify-content: flex-start;
+                box-shadow: var(--shadow-lg);
+            }
+
+            .mobile-menu.active {
+                right: 0;
+            }
+
+            .mobile-nav-links {
+                display: flex;
+                flex-direction: column;
+                gap: 1.5rem;
+                margin-bottom: 2rem;
+            }
+
+            .mobile-nav-links a {
+                color: var(--text-light);
+                text-decoration: none;
+                font-size: 1.1rem;
+                font-weight: 500;
+                transition: color var(--anim-duration);
+                padding: 0.5rem 0;
+                border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            }
+
+            .mobile-nav-links a:hover {
+                color: var(--secondary-color);
+            }
+
+            .mobile-auth-buttons {
+                display: flex;
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .backdrop {
+                position: fixed;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100%;
+                background-color: rgba(0, 0, 0, 0.7);
+                z-index: 1000;
+                display: none;
+                opacity: 0;
+                transition: opacity 0.3s ease;
+            }
+
+            .backdrop.active {
+                display: block;
+                opacity: 1;
+            }
+
+            .page-title {
+                font-size: 2rem;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .challenges-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .page-title {
+                font-size: 1.8rem;
+            }
+
+            .challenge-footer {
+                flex-direction: column;
+                gap: 1rem;
+                align-items: flex-start;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <a href="index.html" class="logo">
+            <i class="fas fa-code code-brackets"></i>
+            CodeArena
+        </a>
+        
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="challenges.html" class="active">Challenges</a>
+            <a href="leaderboard.html">Leaderboard</a>
+            <a href="profile.html">Profile</a>
+            <a href="about.html">About</a>
+        </div>
+        
+        <div class="auth-buttons">
+            <a href="login.html" class="btn btn-outline">Log In</a>
+            <a href="signup.html" class="btn btn-secondary">Sign Up</a>
+        </div>
+        
+        <div class="hamburger">
+            <div class="bar"></div>
+            <div class="bar"></div>
+            <div class="bar"></div>
+        </div>
+    </nav>
+        
+    </div>
+    
+    <div class="backdrop"></div>
+    
+    <div class="container">
+        <div class="page-header">
+            <h1 class="page-title">Coding <span class="highlight">Challenges</span></h1>
+            <p class="page-subtitle">Sharpen your coding skills with our collection of challenges ranging from beginner to expert level. Filter by difficulty, category, or technology to find the perfect challenge.</p>
+        </div>
+        
+        <div class="filters-container">
+            <div class="filters-header">
+                <h2 class="filters-title"><i class="fas fa-filter"></i> Filters</h2>
+                <button class="filters-toggle">
+                    Hide Filters
+                    <i class="fas fa-chevron-up"></i>
+                </button>
+            </div>
+            
+            <div class="filters-body">
+                <div class="filters-row">
+                    <div class="filter-group">
+                        <label class="filter-label">Difficulty Level</label>
+                        <div class="checkbox-group">
+                            <input type="checkbox" id="easy" class="checkbox-input" checked>
+                            <label for="easy" class="checkbox-label">
+                                <span class="checkbox-custom"></span>
+                                Easy
+                            </label>
+                            
+                            <input type="checkbox" id="medium" class="checkbox-input" checked>
+                            <label for="medium" class="checkbox-label">
+                                <span class="checkbox-custom"></span>
+                                Medium
+                            </label>
+                            
+                            <input type="checkbox" id="hard" class="checkbox-input" checked>
+                            <label for="hard" class="checkbox-label">
+                                <span class="checkbox-custom"></span>
+                                Hard
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <div class="filter-group">
+                        <label class="filter-label">Category</label>
+                        <select class="filter-select">
+                            <option value="">All Categories</option>
+                            <option value="algorithms">Algorithms</option>
+                            <option value="data-structures">Data Structures</option>
+                            <option value="frontend">Frontend</option>
+                            <option value="backend">Backend</option>
+                            <option value="database">Database</option>
+                            <option value="system-design">System Design</option>
+                        </select>
+                    </div>
+                    
+                    <div class="filter-group">
+                        <label class="filter-label">Technology</label>
+                        <select class="filter-select">
+                            <option value="">All Technologies</option>
+                            <option value="javascript">JavaScript</option>
+                            <option value="python">Python</option>
+                            <option value="java">Java</option>
+                            <option value="csharp">C#</option>
+                            <option value="cpp">C++</option>
+                            <option value="ruby">Ruby</option>
+                            <option value="go">Go</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div class="filters-row">
+                    <div class="filter-group">
+                        <label class="filter-label">Status</label>
+                        <div class="checkbox-group">
+                            <input type="checkbox" id="unsolved" class="checkbox-input" checked>
+                            <label for="unsolved" class="checkbox-label">
+                                <span class="checkbox-custom"></span>
+                                Unsolved
+                            </label>
+                            <input type="checkbox" id="solved" class="checkbox-input">
+                            <label for="solved" class="checkbox-label">
+                                <span class="checkbox-custom"></span>
+                                Solved
+                            </label>
+                            
+                            <input type="checkbox" id="attempted" class="checkbox-input">
+                            <label for="attempted" class="checkbox-label">
+                                <span class="checkbox-custom"></span>
+                                Attempted
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <div class="filter-group">
+                        <label class="filter-label">Premium Content</label>
+                        <div class="checkbox-group">
+                            <input type="checkbox" id="free" class="checkbox-input" checked>
+                            <label for="free" class="checkbox-label">
+                                <span class="checkbox-custom"></span>
+                                Free
+                            </label>
+                            
+                            <input type="checkbox" id="premium" class="checkbox-input" checked>
+                            <label for="premium" class="checkbox-label">
+                                <span class="checkbox-custom"></span>
+                                Premium
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <div class="filter-group">
+                        <label class="filter-label">Sort By</label>
+                        <select class="filter-select">
+                            <option value="newest">Newest First</option>
+                            <option value="oldest">Oldest First</option>
+                            <option value="popularity">Most Popular</option>
+                            <option value="difficulty-asc">Difficulty (Low to High)</option>
+                            <option value="difficulty-desc">Difficulty (High to Low)</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div class="filter-actions">
+                    <button class="btn btn-outline">Reset Filters</button>
+                    <button class="btn btn-secondary">Apply Filters</button>
+                </div>
+            </div>
+        </div>
+        
+        <div class="search-container">
+            <input type="text" class="search-input" placeholder="Search challenges by title, description, or tags...">
+            <i class="fas fa-search search-icon"></i>
+        </div>
+        
+        <div class="challenges-grid">
+            <!-- Challenge Card 1 -->
+            <div class="challenge-card">
+                <div class="card-badge badge-easy">Easy</div>
+                <img src="2sum.png" alt="Two Sum Challenge" class="challenge-img">
+                <div class="challenge-content">
+                    <h3 class="challenge-title">Two Sum</h3>
+                    <p class="challenge-desc">Given an array of integers and a target, find two numbers that add up to the target and return their indices.</p>
+                    <div class="challenge-meta">
+                        <span class="meta-item">
+                            <i class="fas fa-clock"></i> 20 min
+                        </span>
+                        <span class="meta-item">
+                            <i class="fas fa-trophy"></i> 50 points
+                        </span>
+                    </div>
+                </div>
+                <div class="challenge-footer">
+                    <div class="tech-tags">
+                        <span class="tech-tag">Array</span>
+                        <span class="tech-tag">HashTable</span>
+                    </div>
+                    <span class="users-solved">
+                        <i class="fas fa-users"></i> 12,345 solved
+                    </span>
+                </div>
+            </div>
+            
+            <!-- Challenge Card 2 -->
+            <div class="challenge-card">
+                <div class="card-badge badge-medium">Medium</div>
+                <div class="premium-badge">
+                    <i class="fas fa-star"></i> Premium
+                </div>
+                <img src="lsub.png" class="challenge-img">
+                <div class="challenge-content">
+                    <h3 class="challenge-title">Longest Substring Without Repeating Characters</h3>
+                    <p class="challenge-desc">Find the length of the longest substring without repeating characters in a given string.</p>
+                    <div class="challenge-meta">
+                        <span class="meta-item">
+                            <i class="fas fa-clock"></i> 45 min
+                        </span>
+                        <span class="meta-item">
+                            <i class="fas fa-trophy"></i> 120 points
+                        </span>
+                    </div>
+                </div>
+                <div class="challenge-footer">
+                    <div class="tech-tags">
+                        <span class="tech-tag">String</span>
+                        <span class="tech-tag">Sliding Window</span>
+                    </div>
+                    <span class="users-solved">
+                        <i class="fas fa-users"></i> 8,765 solved
+                    </span>
+                </div>
+            </div>
+            
+            <!-- Challenge Card 3 -->
+            <div class="challenge-card">
+                <div class="card-badge badge-hard">Hard</div>
+                <img src="median.png" alt="Median of Two Sorted Arrays" class="challenge-img">
+                <div class="challenge-content">
+                    <h3 class="challenge-title">Median of Two Sorted Arrays</h3>
+                    <p class="challenge-desc">Find the median of two sorted arrays of different sizes in O(log(min(n,m))) time complexity.</p>
+                    <div class="challenge-meta">
+                        <span class="meta-item">
+                            <i class="fas fa-clock"></i> 90 min
+                        </span>
+                        <span class="meta-item">
+                            <i class="fas fa-trophy"></i> 300 points
+                        </span>
+                    </div>
+                </div>
+                <div class="challenge-footer">
+                    <div class="tech-tags">
+                        <span class="tech-tag">Array</span>
+                        <span class="tech-tag">Binary Search</span>
+                        <span class="tech-tag">Divide & Conquer</span>
+                    </div>
+                    <span class="users-solved">
+                        <i class="fas fa-users"></i> 3,456 solved
+                    </span>
+                </div>
+            </div>
+            
+            <!-- Challenge Card 4 -->
+            <div class="challenge-card">
+                <div class="card-badge badge-easy">Easy</div>
+                <img src="palindrome.png" alt="Palindrome Number" class="challenge-img">
+                <div class="challenge-content">
+                    <h3 class="challenge-title">Palindrome Number</h3>
+                    <p class="challenge-desc">Determine whether an integer is a palindrome without converting it to a string.</p>
+                    <div class="challenge-meta">
+                        <span class="meta-item">
+                            <i class="fas fa-clock"></i> 15 min
+                        </span>
+                        <span class="meta-item">
+                            <i class="fas fa-trophy"></i> 40 points
+                        </span>
+                    </div>
+                </div>
+                <div class="challenge-footer">
+                    <div class="tech-tags">
+                        <span class="tech-tag">Math</span>
+                    </div>
+                    <span class="users-solved">
+                        <i class="fas fa-users"></i> 14,789 solved
+                    </span>
+                </div>
+            </div>
+            
+            <!-- Challenge Card 5 -->
+            <div class="challenge-card">
+                <div class="card-badge badge-medium">Medium</div>
+                <img src="lru.png" alt="LRU Cache" class="challenge-img">
+                <div class="challenge-content">
+                    <h3 class="challenge-title">LRU Cache</h3>
+                    <p class="challenge-desc">Design and implement a data structure for Least Recently Used (LRU) cache with O(1) operations.</p>
+                    <div class="challenge-meta">
+                        <span class="meta-item">
+                            <i class="fas fa-clock"></i> 60 min
+                        </span>
+                        <span class="meta-item">
+                            <i class="fas fa-trophy"></i> 150 points
+                        </span>
+                    </div>
+                </div>
+                <div class="challenge-footer">
+                    <div class="tech-tags">
+                        <span class="tech-tag">Design</span>
+                        <span class="tech-tag">LinkedList</span>
+                        <span class="tech-tag">HashMap</span>
+                    </div>
+                    <span class="users-solved">
+                        <i class="fas fa-users"></i> 7,234 solved
+                    </span>
+                </div>
+            </div>
+            
+            <!-- Challenge Card 6 -->
+            <div class="challenge-card">
+                <div class="card-badge badge-hard">Hard</div>
+                <div class="premium-badge">
+                    <i class="fas fa-star"></i> Premium
+                </div>
+                <img src="regexpmat.png" alt="Regular Expression Matching" class="challenge-img">
+                <div class="challenge-content">
+                    <h3 class="challenge-title">Regular Expression Matching</h3>
+                    <p class="challenge-desc">Implement regular expression matching with support for '.' and '*' characters using dynamic programming.</p>
+                    <div class="challenge-meta">
+                        <span class="meta-item">
+                            <i class="fas fa-clock"></i> 120 min
+                        </span>
+                        <span class="meta-item">
+                            <i class="fas fa-trophy"></i> 350 points
+                        </span>
+                    </div>
+                </div>
+                <div class="challenge-footer">
+                    <div class="tech-tags">
+                        <span class="tech-tag">String</span>
+                        <span class="tech-tag">DP</span>
+                        <span class="tech-tag">Backtracking</span>
+                    </div>
+                    <span class="users-solved">
+                        <i class="fas fa-users"></i> 2,567 solved
+                    </span>
+                </div>
+            </div>
+        </div>
+        
+        <div class="pagination">
+            <button class="page-btn"><i class="fas fa-chevron-left"></i></button>
+            <button class="page-btn active">1</button>
+            <button class="page-btn">2</button>
+            <button class="page-btn">3</button>
+            <button class="page-btn">4</button>
+            <button class="page-btn">5</button>
+            <button class="page-btn"><i class="fas fa-chevron-right"></i></button>
+        </div>
+    </div>
+
+    <script>
+        // Main script for CodeArena challenges page
+document.addEventListener('DOMContentLoaded', () => {
+    // -------- Mobile Menu Toggle --------
+    const hamburger = document.querySelector('.hamburger');
+    const navLinks = document.querySelector('.nav-links');
+    const backdrop = document.querySelector('.backdrop');
+    
+    if (hamburger) {
+        hamburger.addEventListener('click', () => {
+            hamburger.classList.toggle('active');
+            if (navLinks) navLinks.classList.toggle('active');
+            if (backdrop) backdrop.classList.toggle('active');
+            document.body.classList.toggle('no-scroll');
+        });
+    }
+    
+    if (backdrop) {
+        backdrop.addEventListener('click', () => {
+            if (hamburger) hamburger.classList.remove('active');
+            if (navLinks) navLinks.classList.remove('active');
+            backdrop.classList.remove('active');
+            document.body.classList.remove('no-scroll');
+        });
+    }
+    
+    // -------- Enhanced Filters Section --------
+    const filtersToggle = document.querySelector('.filters-toggle');
+    const filtersBody = document.querySelector('.filters-body');
+    
+    // Filters toggle with animation
+    if (filtersToggle && filtersBody) {
+        filtersToggle.addEventListener('click', () => {
+            filtersBody.classList.toggle('collapsed');
+            
+            if (filtersBody.classList.contains('collapsed')) {
+                filtersToggle.innerHTML = 'Show Filters <i class="fas fa-chevron-down"></i>';
+                // Add slide-up animation
+                filtersBody.style.height = '0';
+            } else {
+                filtersToggle.innerHTML = 'Hide Filters <i class="fas fa-chevron-up"></i>';
+                // Add slide-down animation
+                filtersBody.style.height = filtersBody.scrollHeight + 'px';
+            }
+        });
+    }
+    
+    // -------- Fixed Checkbox Functionality --------
+    const checkboxInputs = document.querySelectorAll('.checkbox-input');
+    
+    checkboxInputs.forEach(checkbox => {
+        // Set up click animation
+        checkbox.addEventListener('change', function() {
+            const label = this.nextElementSibling;
+            if (label && label.classList.contains('checkbox-label')) {
+                if (this.checked) {
+                    label.classList.add('checked');
+                } else {
+                    label.classList.remove('checked');
+                }
+                
+                // Create ripple effect
+                const ripple = document.createElement('span');
+                ripple.classList.add('checkbox-ripple');
+                label.appendChild(ripple);
+                
+                setTimeout(() => {
+                    ripple.remove();
+                }, 500);
+                
+                // Run filter update
+                updateFilters();
+            }
+        });
+    });
+    
+    // -------- Fixed Select Dropdown Functionality --------
+    const selectDropdowns = document.querySelectorAll('.filter-select');
+    
+    selectDropdowns.forEach(select => {
+        // Enhance with custom styling
+        const selectWrapper = document.createElement('div');
+        selectWrapper.classList.add('select-wrapper');
+        
+        // Create custom dropdown UI
+        const customSelect = document.createElement('div');
+        customSelect.classList.add('custom-select');
+        
+        const selectedValue = document.createElement('div');
+        selectedValue.classList.add('selected-value');
+        selectedValue.textContent = select.options[select.selectedIndex].text;
+        
+        const dropdownIcon = document.createElement('span');
+        dropdownIcon.classList.add('dropdown-icon');
+        dropdownIcon.innerHTML = '<i class="fas fa-chevron-down"></i>';
+        
+        const optionsContainer = document.createElement('div');
+        optionsContainer.classList.add('options-container');
+        
+        // Create option items
+        Array.from(select.options).forEach(option => {
+            const optionItem = document.createElement('div');
+            optionItem.classList.add('option-item');
+            optionItem.dataset.value = option.value;
+            optionItem.textContent = option.text;
+            
+            // Highlight currently selected option
+            if (option.selected) {
+                optionItem.classList.add('selected');
+            }
+            
+            // Handle option selection
+            optionItem.addEventListener('click', (e) => {
+                e.stopPropagation();
+                
+                // Update the real select element
+                select.value = option.value;
+                
+                // Trigger change event
+                const changeEvent = new Event('change', { bubbles: true });
+                select.dispatchEvent(changeEvent);
+                
+                // Update UI
+                selectedValue.textContent = option.text;
+                
+                // Update selected status
+                optionsContainer.querySelectorAll('.option-item').forEach(item => {
+                    item.classList.remove('selected');
+                });
+                optionItem.classList.add('selected');
+                
+                // Close dropdown
+                customSelect.classList.remove('open');
+                
+                // Run filter update
+                updateFilters();
+            });
+            
+            optionsContainer.appendChild(optionItem);
+        });
+        
+        // Toggle dropdown on click
+        customSelect.addEventListener('click', (e) => {
+            e.stopPropagation();
+            
+            // Close all other dropdowns first
+            document.querySelectorAll('.custom-select.open').forEach(openSelect => {
+                if (openSelect !== customSelect) {
+                    openSelect.classList.remove('open');
+                }
+            });
+            
+            // Toggle this dropdown
+            customSelect.classList.toggle('open');
+            
+            // Animate icon
+            if (customSelect.classList.contains('open')) {
+                dropdownIcon.innerHTML = '<i class="fas fa-chevron-up"></i>';
+            } else {
+                dropdownIcon.innerHTML = '<i class="fas fa-chevron-down"></i>';
+            }
+        });
+        
+        // Close dropdown when clicking outside
+        document.addEventListener('click', () => {
+            customSelect.classList.remove('open');
+            dropdownIcon.innerHTML = '<i class="fas fa-chevron-down"></i>';
+        });
+        
+        // Handle select change
+        select.addEventListener('change', function() {
+            selectedValue.textContent = this.options[this.selectedIndex].text;
+        });
+        
+        // Assemble and insert custom select
+        customSelect.appendChild(selectedValue);
+        customSelect.appendChild(dropdownIcon);
+        selectWrapper.appendChild(customSelect);
+        selectWrapper.appendChild(optionsContainer);
+        
+        // Insert after the original select
+        select.parentNode.insertBefore(selectWrapper, select.nextSibling);
+        
+        // Hide original but keep it in the DOM for form submission
+        select.style.display = 'none';
+    });
+    
+    // -------- Filter Actions Functionality --------
+    const resetButton = document.querySelector('.filter-actions .btn-outline');
+    const applyButton = document.querySelector('.filter-actions .btn-secondary');
+    
+    // Reset filters button
+    if (resetButton) {
+        resetButton.addEventListener('click', () => {
+            // Reset all checkboxes to their default states
+            document.querySelectorAll('#easy, #medium, #hard, #free, #premium').forEach(checkbox => {
+                checkbox.checked = true;
+                const label = checkbox.nextElementSibling;
+                if (label) label.classList.add('checked');
+            });
+            
+            document.querySelectorAll('#unsolved').forEach(checkbox => {
+                checkbox.checked = true;
+                const label = checkbox.nextElementSibling;
+                if (label) label.classList.add('checked');
+            });
+            
+            document.querySelectorAll('#solved, #attempted').forEach(checkbox => {
+                checkbox.checked = false;
+                const label = checkbox.nextElementSibling;
+                if (label) label.classList.remove('checked');
+            });
+            
+            // Reset all select elements to first option
+            document.querySelectorAll('.filter-select').forEach(select => {
+                select.selectedIndex = 0;
+                
+                // Update custom select UI if present
+                const wrapper = select.nextElementSibling;
+                if (wrapper && wrapper.classList.contains('select-wrapper')) {
+                    const selectedValue = wrapper.querySelector('.selected-value');
+                    if (selectedValue) {
+                        selectedValue.textContent = select.options[0].text;
+                    }
+                    
+                    // Update selected option in dropdown
+                    const options = wrapper.querySelectorAll('.option-item');
+                    options.forEach((option, index) => {
+                        option.classList.toggle('selected', index === 0);
+                    });
+                }
+            });
+            
+            // Add visual feedback
+            resetButton.classList.add('active');
+            setTimeout(() => {
+                resetButton.classList.remove('active');
+            }, 300);
+            
+            // Run filter update
+            updateFilters();
+        });
+    }
+    
+    // Apply filters button
+    if (applyButton) {
+        applyButton.addEventListener('click', () => {
+            // Visual feedback
+            applyButton.classList.add('active');
+            setTimeout(() => {
+                applyButton.classList.remove('active');
+            }, 300);
+            
+            // Run filter update
+            updateFilters();
+        });
+    }
+    
+    // -------- Search Functionality --------
+    const searchInput = document.querySelector('.search-input');
+    const searchIcon = document.querySelector('.search-icon');
+    
+    if (searchInput) {
+        // Focus and blur effects
+        searchInput.addEventListener('focus', () => {
+            searchInput.parentElement.classList.add('focused');
+        });
+        
+        searchInput.addEventListener('blur', () => {
+            searchInput.parentElement.classList.remove('focused');
+        });
+        
+        // Handle search on enter key
+        searchInput.addEventListener('keyup', (e) => {
+            if (e.key === 'Enter') {
+                updateFilters();
+            }
+        });
+        
+        // Handle search icon click
+        if (searchIcon) {
+            searchIcon.addEventListener('click', () => {
+                updateFilters();
+            });
+        }
+    }
+    
+    // -------- Challenge Card Interactions --------
+    const challengeCards = document.querySelectorAll('.challenge-card');
+    
+    challengeCards.forEach(card => {
+        // Hover effect
+        card.addEventListener('mouseenter', () => {
+            card.classList.add('hovered');
+        });
+        
+        card.addEventListener('mouseleave', () => {
+            card.classList.remove('hovered');
+        });
+        
+        // Click effect and navigation
+        card.addEventListener('click', () => {
+            card.classList.add('clicked');
+            
+            // Would typically navigate to the challenge page
+            setTimeout(() => {
+                card.classList.remove('clicked');
+                // window.location.href = 'challenge-detail.html?id=' + card.dataset.id;
+            }, 300);
+        });
+    });
+    
+    // -------- Pagination --------
+    const pageButtons = document.querySelectorAll('.page-btn');
+    
+    pageButtons.forEach(button => {
+        button.addEventListener('click', () => {
+            // Skip if already active or is navigation arrow
+            if (button.classList.contains('active') || button.querySelector('i')) {
+                // Handle prev/next navigation
+                if (button.querySelector('.fa-chevron-left')) {
+                    // Previous page
+                    const activePage = document.querySelector('.page-btn.active');
+                    const prevPage = getPrevPageButton(activePage);
+                    if (prevPage) {
+                        activePage.classList.remove('active');
+                        prevPage.classList.add('active');
+                        scrollToTop();
+                        updatePagination();
+                    }
+                } else if (button.querySelector('.fa-chevron-right')) {
+                    // Next page
+                    const activePage = document.querySelector('.page-btn.active');
+                    const nextPage = getNextPageButton(activePage);
+                    if (nextPage) {
+                        activePage.classList.remove('active');
+                        nextPage.classList.add('active');
+                        scrollToTop();
+                        updatePagination();
+                    }
+                }
+                return;
+            }
+            
+            // Update active state
+            pageButtons.forEach(btn => {
+                btn.classList.remove('active');
+            });
+            button.classList.add('active');
+            
+            // Scroll to top and update content
+            scrollToTop();
+            updatePagination();
+        });
+    });
+    
+    // -------- Helper Functions --------
+    // Get previous page button
+    function getPrevPageButton(currentButton) {
+        let prev = currentButton.previousElementSibling;
+        while (prev) {
+            if (!prev.querySelector('i')) {
+                return prev;
+            }
+            prev = prev.previousElementSibling;
+        }
+        return null;
+    }
+    
+    // Get next page button
+    function getNextPageButton(currentButton) {
+        let next = currentButton.nextElementSibling;
+        while (next) {
+            if (!next.querySelector('i')) {
+                return next;
+            }
+            next = next.nextElementSibling;
+        }
+        return null;
+    }
+    
+    // Scroll to top with smooth animation
+    function scrollToTop() {
+        window.scrollTo({
+            top: 0,
+            behavior: 'smooth'
+        });
+    }
+    
+    // Update filters - main filtering function
+    function updateFilters() {
+        // Add loading state
+        const challengesGrid = document.querySelector('.challenges-grid');
+        challengesGrid.classList.add('loading');
+        
+        // Get all filter values
+        const filters = {
+            difficulty: [],
+            category: '',
+            technology: '',
+            status: [],
+            premium: [],
+            sortBy: '',
+            search: ''
+        };
+        
+        // Get difficulty filters
+        document.querySelectorAll('#easy, #medium, #hard').forEach(checkbox => {
+            if (checkbox.checked) {
+                filters.difficulty.push(checkbox.id);
+            }
+        });
+        
+        // Get status filters
+        document.querySelectorAll('#unsolved, #solved, #attempted').forEach(checkbox => {
+            if (checkbox.checked) {
+                filters.status.push(checkbox.id);
+            }
+        });
+        
+        // Get premium content filters
+        document.querySelectorAll('#free, #premium').forEach(checkbox => {
+            if (checkbox.checked) {
+                filters.premium.push(checkbox.id);
+            }
+        });
+        
+        // Get category filter
+        const categorySelect = document.querySelector('select.filter-select:nth-of-type(1)');
+        if (categorySelect) {
+            filters.category = categorySelect.value;
+        }
+        
+        // Get technology filter
+        const technologySelect = document.querySelector('select.filter-select:nth-of-type(2)');
+        if (technologySelect) {
+            filters.technology = technologySelect.value;
+        }
+        
+        // Get sort filter
+        const sortSelect = document.querySelector('select.filter-select:nth-of-type(3)');
+        if (sortSelect) {
+            filters.sortBy = sortSelect.value;
+        }
+        
+        // Get search query
+        if (searchInput) {
+            filters.search = searchInput.value.trim().toLowerCase();
+        }
+        
+        // Apply filters to challenge cards (simulated)
+        setTimeout(() => {
+            const challenges = document.querySelectorAll('.challenge-card');
+            
+            challenges.forEach(challenge => {
+                // Get challenge properties
+                const difficultyBadge = challenge.querySelector('.card-badge');
+                const isPremium = challenge.querySelector('.premium-badge') !== null;
+                const challengeTitle = challenge.querySelector('.challenge-title').textContent.toLowerCase();
+                const challengeDesc = challenge.querySelector('.challenge-desc').textContent.toLowerCase();
+                const techTags = Array.from(challenge.querySelectorAll('.tech-tag')).map(tag => tag.textContent.toLowerCase());
+                
+                // Match difficulty
+                // Match difficulty
+                let difficultyMatch = false;
+                if (difficultyBadge) {
+                    const difficulty = difficultyBadge.classList.contains('badge-easy') ? 'easy' : 
+                                      difficultyBadge.classList.contains('badge-medium') ? 'medium' : 'hard';
+                    difficultyMatch = filters.difficulty.includes(difficulty);
+                }
+                
+                // Match premium status
+                let premiumMatch = false;
+                if (isPremium && filters.premium.includes('premium')) {
+                    premiumMatch = true;
+                } else if (!isPremium && filters.premium.includes('free')) {
+                    premiumMatch = true;
+                }
+                
+                // Match category (simulated)
+                let categoryMatch = true;
+                if (filters.category && filters.category !== '') {
+                    // In a real implementation, this would check actual category data
+                    // For demo, we'll assume it matches if not specified
+                    categoryMatch = true;
+                }
+                
+                // Match technology (simulated)
+                let technologyMatch = true;
+                if (filters.technology && filters.technology !== '') {
+                    // Check if any tech tag matches the filter
+                    technologyMatch = filters.technology === '' || techTags.some(tag => 
+                        tag.includes(filters.technology.toLowerCase()));
+                }
+                
+                // Match search query
+                let searchMatch = true;
+                if (filters.search && filters.search !== '') {
+                    searchMatch = challengeTitle.includes(filters.search) || 
+                                 challengeDesc.includes(filters.search) ||
+                                 techTags.some(tag => tag.includes(filters.search));
+                }
+                
+                // Apply the combined filter
+                const isVisible = difficultyMatch && premiumMatch && categoryMatch && 
+                                 technologyMatch && searchMatch;
+                
+                // Animation for filter changes
+                if (isVisible) {
+                    challenge.style.display = 'flex';
+                    setTimeout(() => {
+                        challenge.classList.add('visible');
+                        challenge.classList.remove('filtered-out');
+                    }, 50);
+                } else {
+                    challenge.classList.remove('visible');
+                    challenge.classList.add('filtered-out');
+                    setTimeout(() => {
+                        challenge.style.display = 'none';
+                    }, 300);
+                }
+            });
+            
+            // Remove loading state
+            challengesGrid.classList.remove('loading');
+            
+            // Update no results message
+            const visibleChallenges = document.querySelectorAll('.challenge-card.visible').length;
+            const noResultsMsg = document.querySelector('.no-results-message') || 
+                               document.createElement('div');
+            
+            if (visibleChallenges === 0) {
+                noResultsMsg.className = 'no-results-message';
+                noResultsMsg.innerHTML = `
+                    <i class="fas fa-search"></i>
+                    <h3>No challenges found</h3>
+                    <p>Try adjusting your filters or search query</p>
+                `;
+                
+                if (!document.querySelector('.no-results-message')) {
+                    challengesGrid.appendChild(noResultsMsg);
+                }
+                
+                // Animate in
+                setTimeout(() => {
+                    noResultsMsg.classList.add('visible');
+                }, 100);
+            } else if (document.querySelector('.no-results-message')) {
+                noResultsMsg.classList.remove('visible');
+                setTimeout(() => {
+                    noResultsMsg.remove();
+                }, 300);
+            }
+        }, 600);
+    }
+    
+    // Update pagination content
+    function updatePagination() {
+        const activePage = document.querySelector('.page-btn.active');
+        const pageNumber = activePage ? activePage.textContent : '1';
+        
+        // Add loading state
+        const challengesGrid = document.querySelector('.challenges-grid');
+        challengesGrid.classList.add('loading');
+        
+        // Simulate API call for new page data
+        setTimeout(() => {
+            // Apply fade-in animation to challenge cards
+            const challenges = document.querySelectorAll('.challenge-card');
+            challenges.forEach((challenge, index) => {
+                challenge.classList.remove('visible');
+                
+                setTimeout(() => {
+                    challenge.classList.add('visible');
+                }, 50 + (index * 50));
+            });
+            
+            // Remove loading state
+            challengesGrid.classList.remove('loading');
+        }, 600);
+    }
+    
+    // -------- Navbar Scroll Effect --------
+    window.addEventListener('scroll', () => {
+        const navbar = document.querySelector('.navbar');
+        if (navbar) {
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        }
+    });
+    
+    // -------- Initialize UI --------
+    // Make sure all challenges are visible initially
+    document.querySelectorAll('.challenge-card').forEach(card => {
+        card.classList.add('visible');
+    });
+    
+    // Initialize custom select dropdowns to match actual selects
+    document.querySelectorAll('.filter-select').forEach(select => {
+        const wrapper = select.nextElementSibling;
+        if (wrapper && wrapper.classList.contains('select-wrapper')) {
+            const selectedValue = wrapper.querySelector('.selected-value');
+            if (selectedValue) {
+                selectedValue.textContent = select.options[select.selectedIndex].text;
+            }
+        }
+    });
+    
+    // Initialize checkbox states
+    document.querySelectorAll('.checkbox-input').forEach(checkbox => {
+        const label = checkbox.nextElementSibling;
+        if (label && label.classList.contains('checkbox-label')) {
+            if (checkbox.checked) {
+                label.classList.add('checked');
+            } else {
+                label.classList.remove('checked');
+            }
+        }
+    });
+    
+    // Add necessary CSS for these features
+    const style = document.createElement('style');
+    style.textContent = `
+        /* Loading Animation */
+        .challenges-grid.loading {
+            opacity: 0.7;
+            pointer-events: none;
+            position: relative;
+        }
+        .challenges-grid.loading::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            border: 5px solid #f3f3f3;
+            border-top: 5px solid #7c4dff;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+        }
+        @keyframes spin {
+            0% { transform: translate(-50%, -50%) rotate(0deg); }
+            100% { transform: translate(-50%, -50%) rotate(360deg); }
+        }
+        
+        /* Challenge Card Visibility Animation */
+        .challenge-card {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.4s ease, transform 0.4s ease, box-shadow 0.3s ease;
+        }
+        .challenge-card.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .challenge-card.filtered-out {
+            opacity: 0;
+            transform: translateY(10px);
+        }
+        
+        /* Checkbox Styling */
+        .checkbox-label {
+            position: relative;
+            overflow: hidden;
+        }
+        .checkbox-label.checked .checkbox-custom {
+            background-color: #7c4dff;
+            border-color: #7c4dff;
+        }
+        .checkbox-label.checked .checkbox-custom::before {
+            content: '✓';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            color: white;
+            font-size: 12px;
+        }
+        .checkbox-ripple {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) scale(0);
+            width: 120%;
+            height: 120%;
+            background: rgba(124, 77, 255, 0.2);
+            border-radius: 50%;
+            pointer-events: none;
+            animation: ripple 0.5s linear;
+        }
+        @keyframes ripple {
+            0% { transform: translate(-50%, -50%) scale(0); opacity: 1; }
+            100% { transform: translate(-50%, -50%) scale(1); opacity: 0; }
+        }
+        
+        /* Custom Select Styling */
+        .select-wrapper {
+            position: relative;
+            width: 100%;
+            margin-top: 5px;
+        }
+        .custom-select {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 10px 15px;
+            background: #2a2a2a;
+            border: 1px solid #444;
+            border-radius: 4px;
+            cursor: pointer;
+            user-select: none;
+            transition: all 0.3s ease;
+        }
+        .custom-select:hover {
+            border-color: #7c4dff;
+        }
+        .custom-select.open {
+            border-color: #7c4dff;
+            border-radius: 4px 4px 0 0;
+        }
+        .dropdown-icon {
+            color: #7c4dff;
+            transition: transform 0.3s ease;
+        }
+        .custom-select.open .dropdown-icon {
+            transform: rotate(180deg);
+        }
+        .options-container {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            width: 100%;
+            background: #333;
+            border: 1px solid #7c4dff;
+            border-top: none;
+            border-radius: 0 0 4px 4px;
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease;
+            z-index: 10;
+        }
+        .custom-select.open + .options-container {
+            max-height: 200px;
+            overflow-y: auto;
+        }
+        .option-item {
+            padding: 10px 15px;
+            cursor: pointer;
+            transition: background 0.2s ease;
+        }
+        .option-item:hover {
+            background: #444;
+        }
+        .option-item.selected {
+            background: #3a3a3a;
+            color: #7c4dff;
+        }
+        
+        /* Button Animations */
+        .btn {
+            position: relative;
+            overflow: hidden;
+        }
+        .btn.active::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 100%;
+            height: 100%;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 50%;
+            transform: translate(-50%, -50%) scale(0);
+            animation: btnRipple 0.5s linear;
+        }
+        @keyframes btnRipple {
+            0% { transform: translate(-50%, -50%) scale(0); opacity: 1; }
+            100% { transform: translate(-50%, -50%) scale(3); opacity: 0; }
+        }
+        
+        /* No Results Message */
+        .no-results-message {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            padding: 40px;
+            text-align: center;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.4s ease, transform 0.4s ease;
+        }
+        .no-results-message.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .no-results-message i {
+            font-size: 48px;
+            color: #666;
+            margin-bottom: 20px;
+        }
+        .no-results-message h3 {
+            font-size: 24px;
+            margin-bottom: 10px;
+        }
+        .no-results-message p {
+            color: #888;
+        }
+        
+        /* Search Input Focus */
+        .search-container.focused {
+            border-color: #7c4dff;
+            box-shadow: 0 0 0 2px rgba(124, 77, 255, 0.2);
+        }
+        .search-icon {
+            transition: transform 0.3s ease, color 0.3s ease;
+        }
+        .search-container.focused .search-icon {
+            color: #7c4dff;
+        }
+    `;
+    document.head.appendChild(style);
+});
+    </script>
+</body>
+</html>

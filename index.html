@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CodeArena - Step into the ring. Code, clash, and conquer.</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="loading-screen">
+        <div class="loading-animation">
+            <div class="code-brackets">&lt;/&gt;</div>
+            <div class="loader"></div>
+        </div>
+        <p>Loading the Arena...</p>
+    </div>
+
+    <nav class="navbar">
+        <div class="logo">
+            <span class="code-brackets">&lt;/&gt;</span>
+            <span>CodeArena</span>
+        </div>
+        <div class="nav-links">
+            <a href="index.html" class="active">Home</a>
+            <a href="challenges.html">Challenges</a>
+            <a href="leaderboard.html">Leaderboard</a>
+            <a href="profile.html">Profile</a>
+            <a href="about.html">About</a>
+        </div>
+        <div class="auth-buttons">
+            <a href="login.html" class="btn btn-outline">Login</a>
+            <a href="signup.html" class="btn btn-primary">Sign Up</a>
+        </div>
+        <div class="hamburger">
+            <div class="bar"></div>
+            <div class="bar"></div>
+            <div class="bar"></div>
+        </div>
+    </nav>
+
+    <header class="hero">
+        <div class="hero-content">
+            <h1>
+                <span class="hero-title-1">Step into the ring.</span>
+                <span class="hero-title-2">Code, clash, and conquer.</span>
+            </h1>
+            <p class="hero-subtitle">Master coding through interactive challenges, competitive battles, and gamified learning.</p>
+            <div class="cta-buttons">
+                <a href="signup.html" class="btn btn-primary btn-large">Get Started</a>
+                <a href="challenges.html" class="btn btn-secondary btn-large">Explore Challenges</a>
+            </div>
+        </div>
+        <div class="hero-image">
+            <div class="code-animation">
+                <pre><code>
+function solveChallenge() {
+  let skills = [];
+  const practice = true;
+  
+  while (practice) {
+    skills.push("mastery");
+    if (skills.length > 100) {
+      return "Conquered!";
+    }
+  }
+}
+                </code></pre>
+            </div>
+        </div>
+    </header>
+
+    <section class="features">
+        <h2 class="section-title">Why Choose <span class="highlight">CodeArena</span>?</h2>
+        <div class="feature-cards">
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-code"></i>
+                </div>
+                <h3>Interactive Challenges</h3>
+                <p>Solve real-world coding problems and algorithmic puzzles that sharpen your skills.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-trophy"></i>
+                </div>
+                <h3>Compete & Win</h3>
+                <p>Climb the leaderboard, earn badges, and gain recognition in the coding community.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-chart-line"></i>
+                </div>
+                <h3>Track Progress</h3>
+                <p>Visualize your learning journey with detailed analytics and skill progression.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-robot"></i>
+                </div>
+                <h3>Telegram Integration</h3>
+                <p>Get notifications, request hints, and submit solutions via our Telegram bot.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="how-it-works">
+        <h2 class="section-title">How It <span class="highlight">Works</span></h2>
+        <div class="steps">
+            <div class="step">
+                <div class="step-number">1</div>
+                <div class="step-content">
+                    <h3>Create Your Account</h3>
+                    <p>Sign up and create your coder profile to begin your journey.</p>
+                </div>
+            </div>
+            <div class="step">
+                <div class="step-number">2</div>
+                <div class="step-content">
+                    <h3>Choose Your Challenge</h3>
+                    <p>Browse through various difficulty levels and programming topics.</p>
+                </div>
+            </div>
+            <div class="step">
+                <div class="step-number">3</div>
+                <div class="step-content">
+                    <h3>Code & Submit</h3>
+                    <p>Solve the problem and submit your solution for immediate feedback.</p>
+                </div>
+            </div>
+            <div class="step">
+                <div class="step-number">4</div>
+                <div class="step-content">
+                    <h3>Earn & Progress</h3>
+                    <p>Get XP points, unlock achievements, and rise through the ranks.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="challenge-preview">
+        <h2 class="section-title">Featured <span class="highlight">Challenges</span></h2>
+        <div class="challenges-container">
+            <div class="challenge-card">
+                <div class="challenge-difficulty beginner">Beginner</div>
+                <h3>Median of Two Sorted Arrays</h3>
+                <p>Find the median of two sorted arrays of different sizes in O(log(min(n,m))) time complexity.</p>
+                <div class="challenge-meta">
+                    <span><i class="fas fa-users"></i> 1,243 attempts</span>
+                    <span><i class="fas fa-star"></i> 4.7/5</span>
+                </div>
+                <a href="challenges.html" class="btn btn-outline btn-small">Try Challenge</a>
+            </div>
+            <div class="challenge-card">
+                <div class="challenge-difficulty intermediate">Intermediate</div>
+                <h3>Palindrome Number</h3>
+                <p>Determine whether an integer is a palindrome without converting it to a string.</p>
+                <div class="challenge-meta">
+                    <span><i class="fas fa-users"></i> 856 attempts</span>
+                    <span><i class="fas fa-star"></i> 4.9/5</span>
+                </div>
+                <a href="challenges.html" class="btn btn-outline btn-small">Try Challenge</a>
+            </div>
+            <div class="challenge-card">
+                <div class="challenge-difficulty advanced">Advanced</div>
+                <h3>Regular Expression Matching</h3>
+                <p>Implement regular expression matching with support for '.' and '*' characters using dynamic programming.</p>
+                <div class="challenge-meta">
+                    <span><i class="fas fa-users"></i> 574 attempts</span>
+                    <span><i class="fas fa-star"></i> 4.8/5</span>
+                </div>
+                <a href="challenges.html" class="btn btn-outline btn-small">Try Challenge</a>
+            </div>
+        </div>
+        <div class="view-all-container">
+            <a href="challenges.html" class="btn btn-secondary">View All Challenges</a>
+        </div>
+    </section>
+
+    <section class="testimonials">
+        <h2 class="section-title">Coder <span class="highlight">Testimonials</span></h2>
+        <div class="testimonial-slider">
+            <div class="testimonial-card active">
+                <div class="testimonial-avatar">
+                    <img src="/api/placeholder/100/100" alt="User Avatar">
+                </div>
+                <div class="testimonial-content">
+                    <p>"CodeArena transformed my coding skills completely. The gamification aspect kept me motivated and I landed my dream job after 3 months of daily practice!"</p>
+                    <div class="testimonial-author">
+                        <h4>Alex Johnson</h4>
+                        <p>Software Engineer at TechCorp</p>
+                    </div>
+                </div>
+            </div>
+            <div class="testimonial-card">
+                <div class="testimonial-avatar">
+                    <img src="/api/placeholder/100/100" alt="User Avatar">
+                </div>
+                <div class="testimonial-content">
+                    <p>"The competitive aspect of CodeArena pushed me to improve faster than any other platform. The immediate feedback and mentor guidance are invaluable."</p>
+                    <div class="testimonial-author">
+                        <h4>Priya Sharma</h4>
+                        <p>Full Stack Developer</p>
+                    </div>
+                </div>
+            </div>
+            <div class="testimonial-card">
+                <div class="testimonial-avatar">
+                    <img src="/api/placeholder/100/100" alt="User Avatar">
+                </div>
+                <div class="testimonial-content">
+                    <p>"As a college student, CodeArena gave me practical experience that my classes couldn't. The Telegram integration makes it easy to code on the go!"</p>
+                    <div class="testimonial-author">
+                        <h4>Marcus Thompson</h4>
+                        <p>Computer Science Student</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="testimonial-controls">
+            <button class="testimonial-control prev"><i class="fas fa-chevron-left"></i></button>
+            <div class="testimonial-indicators">
+                <span class="indicator active"></span>
+                <span class="indicator"></span>
+                <span class="indicator"></span>
+            </div>
+            <button class="testimonial-control next"><i class="fas fa-chevron-right"></i></button>
+        </div>
+    </section>
+
+    <section class="cta-section">
+        <div class="cta-content">
+            <h2>Ready to Enter the Arena?</h2>
+            <p>Join thousands of coders who are improving their skills through gamified learning.</p>
+            <a href="signup.html" class="btn btn-primary btn-large">Start Your Journey</a>
+        </div>
+        <div class="cta-animation">
+            <div class="floating-elements">
+                <div class="code-element">&lt;div&gt;</div>
+                <div class="code-element">function()</div>
+                <div class="code-element">{}</div>
+                <div class="code-element">[array]</div>
+                <div class="code-element">for()</div>
+                <div class="code-element">&lt;/&gt;</div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-logo">
+                <span class="code-brackets">&lt;/&gt;</span>
+                <span>CodeArena</span>
+            </div>
+            <div class="footer-links">
+                <div class="footer-column">
+                    <h4>Platform</h4>
+                    <a href="challenges.html">Challenges</a>
+                    <a href="leaderboard.html">Leaderboard</a>
+                    <a href="#">Telegram Bot</a>
+                    <a href="#">API Documentation</a>
+                </div>
+                <div class="footer-column">
+                    <h4>Community</h4>
+                    <a href="#">Forum</a>
+                    <a href="#">Discord</a>
+                    <a href="#">Blog</a>
+                    <a href="#">Events</a>
+                </div>
+                <div class="footer-column">
+                    <h4>Company</h4>
+                    <a href="about.html">About Us</a>
+                    <a href="#">Careers</a>
+                    <a href="#">Contact</a>
+                    <a href="#">Privacy Policy</a>
+                </div>
+            </div>
+            <div class="footer-newsletter">
+                <h4>Stay Updated</h4>
+                <p>Subscribe to our newsletter for the latest challenges and features.</p>
+                <form class="newsletter-form">
+                    <input type="email" placeholder="Your email address">
+                    <button type="submit" class="btn btn-primary">Subscribe</button>
+                </form>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-github"></i></a>
+                    <a href="#"><i class="fab fa-linkedin"></i></a>
+                    <a href="#"><i class="fab fa-telegram"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 CodeArena. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

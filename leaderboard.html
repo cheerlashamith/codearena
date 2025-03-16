@@ -1,0 +1,1907 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CodeArena - Leaderboard | Top Coders & Rankings</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #6C63FF;
+            --secondary-color: #FF6584;
+            --dark-bg: #1E1E2E;
+            --darker-bg: #15151E;
+            --text-color: #E0E0E0;
+            --light-text: #ADADAD;
+            --card-bg: #292937;
+            --accent-green: #00E396;
+            --accent-yellow: #FEB019;
+            --accent-red: #FF4560;
+            --shadow: 0 8px 30px rgba(0, 0, 0, 0.3);
+            --card-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+            --border-radius: 8px;
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--dark-bg);
+            color: var(--text-color);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        .code-brackets {
+            font-family: 'Roboto Mono', monospace;
+            font-weight: 500;
+            color: var(--secondary-color);
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 5%;
+            background-color: var(--darker-bg);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: var(--shadow);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--text-color);
+            gap: 0.5rem;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            color: var(--light-text);
+            text-decoration: none;
+            font-weight: 500;
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .nav-links a:hover {
+            color: var(--text-color);
+        }
+
+        .nav-links a.active {
+            color: var(--primary-color);
+        }
+
+        .nav-links a.active::after {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 3px;
+            background-color: var(--primary-color);
+            bottom: -6px;
+            left: 0;
+            border-radius: 5px;
+        }
+
+        .auth-buttons {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .btn {
+            padding: 0.6rem 1.2rem;
+            border-radius: var(--border-radius);
+            font-weight: 500;
+            cursor: pointer;
+            transition: var(--transition);
+            text-decoration: none;
+            display: inline-block;
+            text-align: center;
+            font-size: 0.9rem;
+        }
+
+        .btn-primary {
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+        }
+
+        .btn-primary:hover {
+            background-color: #5A52D5;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(108, 99, 255, 0.3);
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            border: 2px solid var(--primary-color);
+            color: var(--primary-color);
+        }
+
+        .btn-outline:hover {
+            background-color: var(--primary-color);
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            background-color: var(--secondary-color);
+            color: white;
+            border: none;
+        }
+
+        .btn-secondary:hover {
+            background-color: #E85A76;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(255, 101, 132, 0.3);
+        }
+
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+        }
+
+        .bar {
+            width: 25px;
+            height: 3px;
+            background-color: var(--text-color);
+            margin: 3px 0;
+            border-radius: 3px;
+            transition: var(--transition);
+        }
+
+        .page-header {
+            text-align: center;
+            padding: 3rem 1rem;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .page-title {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            color: white;
+        }
+
+        .page-subtitle {
+            color: var(--light-text);
+            font-size: 1.1rem;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .highlight {
+            color: var(--primary-color);
+        }
+
+        .leaderboard-container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto 3rem;
+            padding: 1rem;
+        }
+
+        .tabs {
+            display: flex;
+            margin-bottom: 2rem;
+            border-bottom: 1px solid #3A3A4F;
+            overflow-x: auto;
+            width: 100%;
+            scrollbar-width: none; /* For Firefox */
+        }
+
+        .tabs::-webkit-scrollbar {
+            display: none; /* For Chrome, Safari, and Opera */
+        }
+
+        .tab {
+            padding: 1rem 1.5rem;
+            cursor: pointer;
+            color: var(--light-text);
+            font-weight: 500;
+            position: relative;
+            white-space: nowrap;
+        }
+
+        .tab.active {
+            color: var(--primary-color);
+        }
+
+        .tab.active::after {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 3px;
+            background-color: var(--primary-color);
+            bottom: -1px;
+            left: 0;
+        }
+
+        .leaderboard-filters {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            gap: 1rem;
+        }
+
+        .filter-group {
+            display: flex;
+            gap: 0.5rem;
+            align-items: center;
+        }
+
+        .filter-select {
+            padding: 0.5rem 1rem;
+            background-color: var(--card-bg);
+            border: 1px solid #3A3A4F;
+            border-radius: var(--border-radius);
+            color: var(--text-color);
+            appearance: none;
+            padding-right: 2rem;
+            cursor: pointer;
+            position: relative;
+        }
+
+        .filter-select-wrapper {
+            position: relative;
+        }
+
+        .filter-select-wrapper::after {
+            content: '\f107';
+            font-family: 'Font Awesome 5 Free';
+            font-weight: 900;
+            position: absolute;
+            right: 1rem;
+            top: 50%;
+            transform: translateY(-50%);
+            pointer-events: none;
+            color: var(--light-text);
+        }
+
+        .search-input {
+            padding: 0.5rem 1rem;
+            background-color: var(--card-bg);
+            border: 1px solid #3A3A4F;
+            border-radius: var(--border-radius);
+            color: var(--text-color);
+            width: 100%;
+            max-width: 250px;
+        }
+
+        .leaderboard-table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0 0.5rem;
+        }
+
+        .leaderboard-table th {
+            padding: 1rem;
+            text-align: left;
+            color: var(--light-text);
+            font-weight: 500;
+            border-bottom: 1px solid #3A3A4F;
+        }
+
+        .leaderboard-table td {
+            padding: 1rem;
+            background-color: var(--card-bg);
+        }
+
+        .leaderboard-table tr td:first-child {
+            border-top-left-radius: var(--border-radius);
+            border-bottom-left-radius: var(--border-radius);
+        }
+
+        .leaderboard-table tr td:last-child {
+            border-top-right-radius: var(--border-radius);
+            border-bottom-right-radius: var(--border-radius);
+        }
+
+        .rank {
+            font-weight: 700;
+            width: 50px;
+            text-align: center;
+        }
+
+        .rank-1 {
+            color: gold;
+        }
+
+        .rank-2 {
+            color: silver;
+        }
+
+        .rank-3 {
+            color: #CD7F32; /* Bronze */
+        }
+
+        .player {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .player-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: var(--primary-color);
+            overflow: hidden;
+        }
+
+        .player-avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .player-info {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .player-name {
+            font-weight: 600;
+        }
+
+        .player-title {
+            font-size: 0.8rem;
+            color: var(--light-text);
+        }
+
+        .score {
+            font-weight: 600;
+            color: var(--accent-green);
+        }
+
+        .progress-bar {
+            height: 6px;
+            background-color: #3A3A4F;
+            border-radius: 10px;
+            overflow: hidden;
+            width: 100%;
+            max-width: 120px;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background-color: var(--primary-color);
+        }
+
+        .badge-container {
+            display: flex;
+            gap: 0.3rem;
+        }
+
+        .badge {
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.7rem;
+            background-color: var(--darker-bg);
+            color: var(--light-text);
+        }
+
+        .badge-gold {
+            background-color: gold;
+            color: #333;
+        }
+
+        .badge-silver {
+            background-color: silver;
+            color: #333;
+        }
+
+        .badge-bronze {
+            background-color: #CD7F32;
+            color: #333;
+        }
+
+        .pagination {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-top: 2rem;
+            gap: 0.5rem;
+        }
+
+        .page-btn {
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: var(--border-radius);
+            background-color: var(--card-bg);
+            color: var(--light-text);
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .page-btn:hover {
+            background-color: #3A3A4F;
+        }
+
+        .page-btn.active {
+            background-color: var(--primary-color);
+            color: white;
+        }
+
+        .top-performers {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+            margin-bottom: 3rem;
+        }
+
+        .performer-card {
+            background-color: var(--card-bg);
+            border-radius: var(--border-radius);
+            padding: 1.5rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            position: relative;
+            flex: 1;
+            min-width: 250px;
+            box-shadow: var(--card-shadow);
+            transition: var(--transition);
+        }
+
+        .performer-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .rank-badge {
+            position: absolute;
+            top: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 1rem;
+            z-index: 1;
+        }
+
+        .rank-badge-1 {
+            background-color: gold;
+            color: #333;
+        }
+
+        .rank-badge-2 {
+            background-color: silver;
+            color: #333;
+        }
+
+        .rank-badge-3 {
+            background-color: #CD7F32;
+            color: #333;
+        }
+
+        .performer-avatar {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            overflow: hidden;
+            margin-bottom: 1rem;
+            border: 3px solid var(--primary-color);
+        }
+
+        .performer-avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .performer-name {
+            font-weight: 600;
+            font-size: 1.1rem;
+            margin-bottom: 0.3rem;
+        }
+
+        .performer-title {
+            color: var(--light-text);
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+        }
+
+        .performer-stats {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-bottom: 1rem;
+            width: 100%;
+        }
+
+        .stat {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .stat-value {
+            font-weight: 600;
+            font-size: 1.2rem;
+            color: var(--primary-color);
+        }
+
+        .stat-label {
+            font-size: 0.8rem;
+            color: var(--light-text);
+        }
+
+        .performer-badges {
+            display: flex;
+            gap: 0.5rem;
+            margin-top: 1rem;
+        }
+
+        .achievement-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .achievement-card {
+            background-color: var(--card-bg);
+            border-radius: var(--border-radius);
+            padding: 1.5rem;
+            box-shadow: var(--card-shadow);
+            transition: var(--transition);
+        }
+
+        .achievement-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .achievement-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .achievement-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 12px;
+            background-color: var(--primary-color);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            color: white;
+        }
+
+        .achievement-info h3 {
+            font-size: 1.1rem;
+            margin-bottom: 0.2rem;
+        }
+
+        .achievement-info p {
+            font-size: 0.9rem;
+            color: var(--light-text);
+        }
+
+        .achievement-progress {
+            margin-top: 1rem;
+        }
+
+        .progress-info {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 0.5rem;
+            font-size: 0.9rem;
+        }
+
+        .progress-bar {
+            height: 8px;
+            background-color: #3A3A4F;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background-color: var(--primary-color);
+            border-radius: 10px;
+        }
+
+        .progress-fill.advanced {
+            background-color: var(--accent-red);
+        }
+
+        .progress-fill.intermediate {
+            background-color: var(--accent-yellow);
+        }
+
+        .progress-fill.beginner {
+            background-color: var(--accent-green);
+        }
+
+        footer {
+            background-color: var(--darker-bg);
+            padding: 3rem 5% 1rem;
+        }
+
+        .footer-content {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-logo {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--text-color);
+            margin-bottom: 1rem;
+        }
+
+        .footer-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2rem;
+        }
+
+        .footer-column {
+            display: flex;
+            flex-direction: column;
+            gap: 0.8rem;
+            min-width: 140px;
+        }
+
+        .footer-column h4 {
+            color: var(--text-color);
+            font-size: 1.1rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .footer-column a {
+            color: var(--light-text);
+            text-decoration: none;
+            transition: var(--transition);
+            font-size: 0.9rem;
+        }
+
+        .footer-column a:hover {
+            color: var(--primary-color);
+        }
+
+        .footer-newsletter {
+            max-width: 400px;
+        }
+
+        .footer-newsletter h4 {
+            color: var(--text-color);
+            font-size: 1.1rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .footer-newsletter p {
+            color: var(--light-text);
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+        }
+
+        .newsletter-form {
+            display: flex;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .newsletter-form input {
+            flex: 1;
+            padding: 0.6rem 1rem;
+            border-radius: var(--border-radius);
+            background-color: var(--card-bg);
+            border: 1px solid #3A3A4F;
+            color: var(--text-color);
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .social-links a {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background-color: var(--card-bg);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--light-text);
+            transition: var(--transition);
+        }
+
+        .social-links a:hover {
+            background-color: var(--primary-color);
+            color: white;
+            transform: translateY(-3px);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 1rem;
+            border-top: 1px solid #3A3A4F;
+            color: var(--light-text);
+            font-size: 0.9rem;
+        }
+
+        .tag {
+            display: inline-block;
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 500;
+            margin-right: 0.5rem;
+        }
+
+        .tag-python {
+            background-color: #4B8BBE;
+            color: white;
+        }
+
+        .tag-javascript {
+            background-color: #F0DB4F;
+            color: #333;
+        }
+
+        .tag-java {
+            background-color: #f89820;
+            color: white;
+        }
+
+        .tag-cpp {
+            background-color: #00599C;
+            color: white;
+        }
+
+        /* Responsive styles */
+        @media (max-width: 1024px) {
+            .top-performers {
+                justify-content: center;
+            }
+            
+            .performer-card {
+                min-width: 220px;
+                max-width: 280px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links, .auth-buttons {
+                display: none;
+            }
+            
+            .hamburger {
+                display: flex;
+            }
+            
+            .leaderboard-filters {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            
+            .search-input {
+                max-width: 100%;
+            }
+            
+            .achievement-stats {
+                grid-template-columns: 1fr;
+            }
+            
+            .footer-content {
+                flex-direction: column;
+                gap: 2rem;
+            }
+            
+            .footer-newsletter {
+                max-width: 100%;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .leaderboard-table {
+                font-size: 0.8rem;
+            }
+            
+            .leaderboard-table th, .leaderboard-table td {
+                padding: 0.8rem 0.5rem;
+            }
+            
+            .player {
+                gap: 0.5rem;
+            }
+            
+            .player-avatar {
+                width: 30px;
+                height: 30px;
+            }
+            
+            .progress-bar {
+                max-width: 80px;
+            }
+            
+            .badge {
+                width: 20px;
+                height: 20px;
+                font-size: 0.6rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="logo">
+            <span class="code-brackets">&lt;/&gt;</span>
+            <span>CodeArena</span>
+        </div>
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="challenges.html">Challenges</a>
+            <a href="leaderboard.html" class="active">Leaderboard</a>
+            <a href="profile.html">Profile</a>
+            <a href="about.html">About</a>
+        </div>
+        <div class="auth-buttons">
+            <a href="login.html" class="btn btn-outline">Login</a>
+            <a href="signup.html" class="btn btn-primary">Sign Up</a>
+        </div>
+        <div class="hamburger">
+            <div class="bar"></div>
+            <div class="bar"></div>
+            <div class="bar"></div>
+        </div>
+    </nav>
+
+    <div class="page-header">
+        <h1 class="page-title">The <span class="highlight">Arena's</span> Elite</h1>
+        <p class="page-subtitle">Meet the top performers who have conquered our challenges and earned their place among legends</p>
+    </div>
+
+    <div class="leaderboard-container">
+        <div class="top-performers">
+            <div class="performer-card">
+                <div class="rank-badge rank-badge-1">1</div>
+                <div class="performer-avatar">
+                    <img src="/api/placeholder/80/80" alt="Top Performer">
+                </div>
+                <h3 class="performer-name">Ryan Chen</h3>
+                <p class="performer-title">Algorithm Master</p>
+                <div class="performer-stats">
+                    <div class="stat">
+                        <span class="stat-value">1,245</span>
+                        <span class="stat-label">Points</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-value">97</span>
+                        <span class="stat-label">Challenges</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-value">28</span>
+                        <span class="stat-label">Badges</span>
+                    </div>
+                </div>
+                <div class="tag tag-python">Python</div>
+                <div class="tag tag-cpp">C++</div>
+                <div class="performer-badges">
+                    <div class="badge badge-gold"><i class="fas fa-trophy"></i></div>
+                    <div class="badge badge-gold"><i class="fas fa-bolt"></i></div>
+                    <div class="badge badge-silver"><i class="fas fa-fire"></i></div>
+                </div>
+            </div>
+            <div class="performer-card">
+                <div class="rank-badge rank-badge-2">2</div>
+                <div class="performer-avatar">
+                    <img src="/api/placeholder/80/80" alt="Top Performer">
+                </div>
+                <h3 class="performer-name">Aisha Wong</h3>
+                <p class="performer-title">Full Stack Champion</p>
+                <div class="performer-stats">
+                    <div class="stat">
+                        <span class="stat-value">1,198</span>
+                        <span class="stat-label">Points</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-value">92</span>
+                        <span class="stat-label">Challenges</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-value">25</span>
+                        <span class="stat-label">Badges</span>
+                    </div>
+                </div>
+                <div class="tag tag-javascript">JavaScript</div>
+                <div class="tag tag-python">Python</div>
+                <div class="performer-badges">
+                    <div class="badge badge-gold"><i class="fas fa-code"></i></div>
+                    <div class="badge badge-silver"><i class="fas fa-trophy"></i></div>
+                    <div class="badge badge-silver"><i class="fas fa-bolt"></i></div>
+                </div>
+            </div>
+            <div class="performer-card">
+                <div class="rank-badge rank-badge-3">3</div>
+                <div class="performer-avatar">
+                    <img src="/api/placeholder/80/80" alt="Top Performer">
+                </div>
+                <h3 class="performer-name">Miguel Lopez</h3>
+                <p class="performer-title">Backend Wizard</p>
+                <div class="performer-stats">
+                    <div class="stat">
+                        <span class="stat-value">1,056</span>
+                        <span class="stat-label">Points</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-value">85</span>
+                        <span class="stat-label">Challenges</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-value">21</span>
+                        <span class="stat-label">Badges</span>
+                    </div>
+                </div>
+                <div class="tag tag-java">Java</div>
+                <div class="tag tag-cpp">C++</div>
+                <div class="performer-badges">
+                    <div class="badge badge-gold"><i class="fas fa-database"></i></div>
+                    <div class="badge badge-silver"><i class="fas fa-code"></i></div>
+                    <div class="badge badge-bronze"><i class="fas fa-trophy"></i></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="tabs">
+            <div class="tab active">Global Rankings</div>
+            <div class="tab">Weekly Challenge</div>
+            <div class="tab">Monthly Tournament</div>
+            <div class="tab">Language Specific</div>
+            <div class="tab">Problem Categories</div>
+        </div>
+
+        <div class="leaderboard-filters">
+            <div class="filter-group">
+                <span>Filter by:</span>
+                <div class="filter-select-wrapper">
+                    <select class="filter-select">
+                        <option value="all">All Time</option>
+                        <option value="month">This Month</option>
+                        <option value="week">This Week</option>
+                        <option value="day">Today</option>
+                    </select>
+                </div>
+                <div class="filter-select-wrapper">
+                    <select class="filter-select">
+                        <option value="all">All Languages</option>
+                        <option value="python">Python</option>
+                        <option value="javascript">JavaScript</option>
+                        <option value="java">Java</option>
+                        <option value="cpp">C++</option>
+                        <option value="ruby">Ruby</option>
+                        <option value="go">Go</option>
+                    </select>
+                </div>
+                <div class="filter-select-wrapper">
+                    <select class="filter-select">
+                        <option value="all">All Difficulties</option>
+                        <option value="beginner">Beginner</option>
+                        <option value="intermediate">Intermediate</option>
+                        <option value="advanced">Advanced</option>
+                    </select>
+                </div>
+            </div>
+            <div class="search-container">
+                <input type="text" class="search-input" placeholder="Search by username...">
+            </div>
+        </div>
+
+        <table class="leaderboard-table">
+            <thead>
+                <tr>
+                    <th>Rank</th>
+                    <th>Player</th>
+                    <th>Score</th>
+                    <th>Challenges</th>
+                    <th>Win Rate</th>
+                    <th>Streak</th>
+                    <th>Badges</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td class="rank rank-1">1</td>
+                    <td>
+                        <div class="player">
+                            <div class="player-avatar">
+                                <img src="/api/placeholder/40/40" alt="User Avatar">
+                            </div>
+                            <div class="player-info">
+                                <div class="player-name">Ryan Chen</div>
+                                <div class="player-title">Algorithm Master</div>
+                            </div>
+                        </div>
+                    </td>
+                    <td class="score">1,245</td>
+                    <td>97 completed</td>
+                    <td>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 94%;"></div>
+                        </div>
+                        94%
+                    </td>
+                    <td>19 days</td>
+                    <td>
+                        <div class="badge-container">
+                            <div class="badge badge-gold">12</div>
+                            <div class="badge badge-silver">9</div>
+                            <div class="badge badge-bronze">7</div>
+                        </div>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="rank rank-2">2</td>
+                    <td>
+                        <div class="player">
+                            <div class="player-avatar">
+                                <img src="/api/placeholder/40/40" alt="User Avatar">
+                            </div>
+                            <div class="player-info">
+                                <div class="player-name">Aisha Wong</div>
+                                <div class="player-title">Full Stack Champion</div>
+                            </div>
+                        </div>
+                    </td>
+                    <td class="score">1,198</td>
+                    <td>92 completed</td>
+                    <td>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 91%;"></div>
+                        </div>
+                        91%
+                    </td>
+                    <td>14 days</td>
+                    <td>
+                        <div class="badge-container">
+                            <div class="badge badge-gold">10</div>
+                            <div class="badge badge-silver">8</div>
+                            <div class="badge badge-bronze">7</div>
+                        </div>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="rank rank-3">3</td>
+                    <td>
+                        <div class="player">
+                            <div class="player-avatar">
+                                <img src="/api/placeholder/40/40" alt="User Avatar">
+                            </div>
+                            <div class="player-info">
+                                <div class="player-name">Miguel Lopez</div>
+                                <div class="player-title">Backend Wizard</div>
+                            </div>
+                        </div>
+                    </td>
+                    <td class="score">1,056</td>
+                    <td>85 completed</td>
+                    <td>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 88%;"></div>
+                        </div>
+                        88%
+                    </td>
+                    <td>10 days</td>
+                    <td>
+                        <div class="badge-container">
+                            <div class="badge badge-gold">8</div>
+                            <div class="badge badge-silver">7</div>
+                            <div class="badge badge-bronze">6</div>
+                        </div>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="rank">4</td>
+                    <td>
+                        <div class="player">
+                            <div class="player-avatar">
+                                <img src="/api/placeholder/40/40" alt="User Avatar">
+                            </div>
+                            <div class="player-info">
+                                <div class="player-name">Sarah Johnson</div>
+                                <div class="player-title">Frontend Ninja</div>
+                            </div>
+                        </div>
+                    </td>
+                    <td class="score">987</td>
+                    <td>79 completed</td>
+                    <td>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 85%;"></div>
+                        </div>
+                        85%
+                    </td>
+                    <td>8 days</td>
+                    <td>
+                        <div class="badge-container">
+                            <div class="badge badge-gold">7</div>
+                            <div class="badge badge-silver">8</div>
+                            <div class="badge badge-bronze">9</div>
+                        </div>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="rank">5</td>
+                    <td>
+                        <div class="player">
+                            <div class="player-avatar">
+                                <img src="/api/placeholder/40/40" alt="User Avatar">
+                            </div>
+                            <div class="player-info">
+                                <div class="player-name">Alex Kim</div>
+                                <div class="player-title">Data Scientist</div>
+                            </div>
+                        </div>
+                    </td>
+                    <td class="score">943</td>
+                    <td>76 completed</td>
+                    <td>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 83%;"></div>
+                        </div>
+                        83%
+                    </td>
+                    <td>7 days</td>
+                    <td>
+                        <div class="badge-container">
+                            <div class="badge badge-gold">6</div>
+                            <div class="badge badge-silver">9</div>
+                            <div class="badge badge-bronze">8</div>
+                        </div>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="rank">6</td>
+                    <td>
+                        <div class="player">
+                            <div class="player-avatar">
+                                <img src="/api/placeholder/40/40" alt="User Avatar">
+                            </div>
+                            <div class="player-info">
+                                <div class="player-name">David Singh</div>
+                                <div class="player-title">Security Expert</div>
+                            </div>
+                        </div>
+                    </td>
+                    <td class="score">921</td>
+                    <td>74 completed</td>
+                    <td>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 82%;"></div>
+                        </div>
+                        82%
+                    </td>
+                    <td>6 days</td>
+                    <td>
+                        <div class="badge-container">
+                            <div class="badge badge-gold">5</div>
+                            <div class="badge badge-silver">7</div>
+                            <div class="badge badge-bronze">10</div>
+                        </div>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="rank">7</td>
+                    <td>
+                        <div class="player">
+                            <div class="player-avatar">
+                                <img src="/api/placeholder/40/40" alt="User Avatar">
+                            </div>
+                            <div class="player-info">
+                                <div class="player-name">Grace Thompson</div>
+                                <div class="player-title">Mobile Developer</div>
+                            </div>
+                        </div>
+                    </td>
+                    <td class="score">886</td>
+                    <td>71 completed</td>
+                    <td>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 80%;"></div>
+                        </div>
+                        80%
+                    </td>
+                    <td>9 days</td>
+                    <td>
+                        <div class="badge-container">
+                            <div class="badge badge-gold">4</div>
+                            <div class="badge badge-silver">8</div>
+                            <div class="badge badge-bronze">9</div>
+                        </div>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="rank">8</td>
+                    <td>
+                        <div class="player">
+                            <div class="player-avatar">
+                                <img src="/api/placeholder/40/40" alt="User Avatar">
+                            </div>
+                            <div class="player-info">
+                                <div class="player-name">Olivia Martinez</div>
+                                <div class="player-title">Cloud Architect</div>
+                            </div>
+                        </div>
+                    </td>
+                    <td class="score">872</td>
+                    <td>70 completed</td>
+                    <td>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 79%;"></div>
+                        </div>
+                        79%
+                    </td>
+                    <td>5 days</td>
+                    <td>
+                        <div class="badge-container">
+                            <div class="badge badge-gold">4</div>
+                            <div class="badge badge-silver">6</div>
+                            <div class="badge badge-bronze">12</div>
+                        </div>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="rank">9</td>
+                    <td>
+                        <div class="player">
+                            <div class="player-avatar">
+                                <img src="/api/placeholder/40/40" alt="User Avatar">
+                            </div>
+                            <div class="player-info">
+                                <div class="player-name">Jamal Wilson</div>
+                                <div class="player-title">DevOps Engineer</div>
+                            </div>
+                        </div>
+                    </td>
+                    <td class="score">845</td>
+                    <td>68 completed</td>
+                    <td>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 77%;"></div>
+                        </div>
+                        77%
+                    </td>
+                    <td>4 days</td>
+                    <td>
+                        <div class="badge-container">
+                            <div class="badge badge-gold">3</div>
+                            <div class="badge badge-silver">7</div>
+                            <div class="badge badge-bronze">10</div>
+                        </div>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="rank">10</td>
+                    <td>
+                        <div class="player">
+                            <div class="player-avatar">
+                                <img src="/api/placeholder/40/40" alt="User Avatar">
+                            </div>
+                            <div class="player-info">
+                                <div class="player-name">Emma Patel</div>
+                                <div class="player-title">AI Researcher</div>
+                            </div>
+                        </div>
+                    </td>
+                    <td class="score">831</td>
+                    <td>67 completed</td>
+                    <td>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 75%;"></div>
+                        </div>
+                        75%
+                    </td>
+                    <td>3 days</td>
+                    <td>
+                        <div class="badge-container">
+                            <div class="badge badge-gold">3</div>
+                            <div class="badge badge-silver">6</div>
+                            <div class="badge badge-bronze">11</div>
+                        </div>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+
+        <div class="pagination">
+            <div class="page-btn"><i class="fas fa-chevron-left"></i></div>
+            <div class="page-btn active">1</div>
+            <div class="page-btn">2</div>
+            <div class="page-btn">3</div>
+            <div class="page-btn">4</div>
+            <div class="page-btn">5</div>
+            <div class="page-btn"><i class="fas fa-chevron-right"></i></div>
+        </div>
+
+        <h2 class="section-title">Achievement <span class="highlight">Statistics</span></h2>
+        <div class="achievement-stats">
+            <div class="achievement-card">
+                <div class="achievement-header">
+                    <div class="achievement-icon">
+                        <i class="fas fa-fire"></i>
+                    </div>
+                    <div class="achievement-info">
+                        <h3>Challenge Master</h3>
+                        <p>Complete 100 challenges of any difficulty</p>
+                    </div>
+                </div>
+                <div class="achievement-progress">
+                    <div class="progress-info">
+                        <span>Progress: 67/100</span>
+                        <span>67%</span>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: 67%;"></div>
+                    </div>
+                </div>
+            </div>
+            <div class="achievement-card">
+                <div class="achievement-header">
+                    <div class="achievement-icon" style="background-color: var(--accent-yellow);">
+                        <i class="fas fa-bolt"></i>
+                    </div>
+                    <div class="achievement-info">
+                        <h3>Speed Demon</h3>
+                        <p>Solve 50 challenges in under 15 minutes each</p>
+                    </div>
+                </div>
+                <div class="achievement-progress">
+                    <div class="progress-info">
+                        <span>Progress: 38/50</span>
+                        <span>76%</span>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill intermediate" style="width: 76%;"></div>
+                    </div>
+                </div>
+            </div>
+            <div class="achievement-card">
+                <div class="achievement-header">
+                    <div class="achievement-icon" style="background-color: var(--accent-red);">
+                        <i class="fas fa-crown"></i>
+                    </div>
+                    <div class="achievement-info">
+                        <h3>Algorithm Guru</h3>
+                        <p>Solve 30 advanced algorithm challenges</p>
+                    </div>
+                </div>
+                <div class="achievement-progress">
+                    <div class="progress-info">
+                        <span>Progress: 22/30</span>
+                        <span>73%</span>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill advanced" style="width: 73%;"></div>
+                    </div>
+                </div>
+            </div>
+            <div class="achievement-card">
+                <div class="achievement-header">
+                    <div class="achievement-icon" style="background-color: var(--accent-green);">
+                        <i class="fas fa-code-branch"></i>
+                    </div>
+                    <div class="achievement-info">
+                        <h3>Polyglot Programmer</h3>
+                        <p>Complete challenges in at least 5 different languages</p>
+                    </div>
+                </div>
+                <div class="achievement-progress">
+                    <div class="progress-info">
+                        <span>Progress: 4/5</span>
+                        <span>80%</span>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill beginner" style="width: 80%;"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-about">
+                <div class="footer-logo">
+                    <span class="code-brackets">&lt;/&gt;</span>
+                    <span>CodeArena</span>
+                </div>
+                <p>Challenge yourself, battle others, and rise through the ranks in our coding competitions.</p>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-github"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                    <a href="#"><i class="fab fa-discord"></i></a>
+                </div>
+            </div>
+            <div class="footer-links">
+                <div class="footer-column">
+                    <h4>Platform</h4>
+                    <a href="#">Challenges</a>
+                    <a href="#">Leaderboard</a>
+                    <a href="#">Tournaments</a>
+                    <a href="#">Community</a>
+                </div>
+                <div class="footer-column">
+                    <h4>Resources</h4>
+                    <a href="#">Documentation</a>
+                    <a href="#">API</a>
+                    <a href="#">Learning Paths</a>
+                    <a href="#">Blog</a>
+                </div>
+                <div class="footer-column">
+                    <h4>Company</h4>
+                    <a href="#">About Us</a>
+                    <a href="#">Careers</a>
+                    <a href="#">Contact</a>
+                    <a href="#">Privacy Policy</a>
+                </div>
+            </div>
+            <div class="footer-newsletter">
+                <h4>Stay Updated</h4>
+                <p>Subscribe to our newsletter for the latest challenges and platform updates.</p>
+                <div class="newsletter-form">
+                    <input type="email" placeholder="Enter your email">
+                    <button class="btn btn-primary">Subscribe</button>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 CodeArena. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Complete script for CodeArena leaderboard page
+document.addEventListener('DOMContentLoaded', function() {
+    // Mobile menu toggle
+    const hamburger = document.querySelector('.hamburger');
+    const navLinks = document.querySelector('.nav-links');
+    const authButtons = document.querySelector('.auth-buttons');
+    
+    hamburger.addEventListener('click', function() {
+        this.classList.toggle('active');
+        navLinks.classList.toggle('active');
+        authButtons.classList.toggle('active');
+        
+        // Animate hamburger to X
+        const bars = this.querySelectorAll('.bar');
+        bars[0].classList.toggle('rotate-down');
+        bars[1].classList.toggle('fade-out');
+        bars[2].classList.toggle('rotate-up');
+    });
+
+    // Tab switching functionality
+    const tabs = document.querySelectorAll('.tab');
+    const leaderboardData = {
+        'Global Rankings': [
+            // Current data shown in the table
+        ],
+        'Weekly Challenge': [
+            {rank: 1, name: 'Olivia Martinez', title: 'Cloud Architect', score: 124, completed: 12, winRate: 92, streak: 7, badges: {gold: 3, silver: 5, bronze: 2}},
+            {rank: 2, name: 'Alex Kim', title: 'Data Scientist', score: 119, completed: 11, winRate: 91, streak: 6, badges: {gold: 2, silver: 4, bronze: 3}},
+            {rank: 3, name: 'Sarah Johnson', title: 'Frontend Ninja', score: 117, completed: 11, winRate: 90, streak: 4, badges: {gold: 2, silver: 3, bronze: 2}},
+            // Additional data for weekly challenge
+        ],
+        'Monthly Tournament': [
+            {rank: 1, name: 'David Singh', title: 'Security Expert', score: 342, completed: 28, winRate: 88, streak: 12, badges: {gold: 4, silver: 6, bronze: 5}},
+            {rank: 2, name: 'Ryan Chen', title: 'Algorithm Master', score: 331, completed: 27, winRate: 86, streak: 10, badges: {gold: 3, silver: 7, bronze: 4}},
+            {rank: 3, name: 'Miguel Lopez', title: 'Backend Wizard', score: 325, completed: 26, winRate: 85, streak: 8, badges: {gold: 3, silver: 5, bronze: 6}},
+            // Additional data for monthly tournament
+        ],
+        'Language Specific': [
+            {rank: 1, name: 'Aisha Wong', title: 'Full Stack Champion', score: 578, completed: 45, winRate: 92, streak: 14, badges: {gold: 5, silver: 8, bronze: 7}, language: 'JavaScript'},
+            {rank: 2, name: 'Ryan Chen', title: 'Algorithm Master', score: 562, completed: 44, winRate: 89, streak: 11, badges: {gold: 6, silver: 5, bronze: 4}, language: 'Python'},
+            {rank: 3, name: 'Miguel Lopez', title: 'Backend Wizard', score: 545, completed: 43, winRate: 87, streak: 9, badges: {gold: 4, silver: 6, bronze: 5}, language: 'Java'},
+            // Additional data for language specific rankings
+        ],
+        'Problem Categories': [
+            {rank: 1, name: 'Ryan Chen', title: 'Algorithm Master', score: 423, completed: 34, winRate: 94, streak: 15, badges: {gold: 7, silver: 6, bronze: 5}, category: 'Algorithms'},
+            {rank: 2, name: 'Emma Patel', title: 'AI Researcher', score: 412, completed: 33, winRate: 91, streak: 12, badges: {gold: 6, silver: 5, bronze: 7}, category: 'Machine Learning'},
+            {rank: 3, name: 'David Singh', title: 'Security Expert', score: 398, completed: 32, winRate: 88, streak: 10, badges: {gold: 5, silver: 7, bronze: 6}, category: 'Security'},
+            // Additional data for problem categories
+        ]
+    };
+    
+    tabs.forEach(tab => {
+        tab.addEventListener('click', function() {
+            // Update active tab
+            tabs.forEach(t => t.classList.remove('active'));
+            this.classList.add('active');
+            
+            // Update leaderboard based on selected tab
+            const tabName = this.textContent;
+            updateLeaderboard(leaderboardData[tabName] || []);
+            
+            // Reset pagination to first page
+            setActivePage(1);
+            
+            // Reset filters when switching tabs
+            document.querySelectorAll('.filter-select').forEach(select => {
+                select.selectedIndex = 0;
+            });
+            document.querySelector('.search-input').value = '';
+        });
+    });
+
+    // Filtering functionality
+    const filterSelects = document.querySelectorAll('.filter-select');
+    filterSelects.forEach(select => {
+        select.addEventListener('change', function() {
+            applyFilters();
+        });
+    });
+
+    // Search functionality
+    const searchInput = document.querySelector('.search-input');
+    searchInput.addEventListener('input', function() {
+        applyFilters();
+    });
+    
+    // Debounce function to prevent excessive filter application during typing
+    function debounce(func, wait) {
+        let timeout;
+        return function(...args) {
+            clearTimeout(timeout);
+            timeout = setTimeout(() => func.apply(this, args), wait);
+        };
+    }
+    
+    const debouncedSearch = debounce(function() {
+        applyFilters();
+    }, 300);
+    
+    searchInput.addEventListener('input', debouncedSearch);
+
+    // Apply all filters and search
+    function applyFilters() {
+        const timeFilter = document.querySelector('.filter-select:nth-of-type(1)').value;
+        const languageFilter = document.querySelector('.filter-select:nth-of-type(2)').value;
+        const difficultyFilter = document.querySelector('.filter-select:nth-of-type(3)').value;
+        const searchTerm = searchInput.value.toLowerCase();
+        
+        const activeTab = document.querySelector('.tab.active').textContent;
+        let filteredData = [...leaderboardData[activeTab]];
+        
+        // Apply time filter (simplified - would be more complex in a real app)
+        if (timeFilter !== 'all') {
+            // Filter logic would go here
+            // This is a placeholder that reduces the scores slightly for demonstration
+            filteredData = filteredData.map(item => ({
+                ...item,
+                score: Math.round(item.score * 0.8),
+                completed: Math.round(item.completed * 0.8)
+            }));
+        }
+        
+        // Apply language filter
+        if (languageFilter !== 'all') {
+            filteredData = filteredData.filter(item => 
+                item.language === languageFilter || !item.language
+            );
+        }
+        
+        // Apply difficulty filter (simplified)
+        if (difficultyFilter !== 'all') {
+            // Filter logic would go here
+        }
+        
+        // Apply search
+        if (searchTerm) {
+            filteredData = filteredData.filter(item => 
+                item.name.toLowerCase().includes(searchTerm)
+            );
+        }
+        
+        // Update the leaderboard with filtered data
+        updateLeaderboard(filteredData);
+        
+        // Reset pagination to first page when filters change
+        setActivePage(1);
+    }
+
+    // Update leaderboard with provided data
+    function updateLeaderboard(data) {
+        const tableBody = document.querySelector('.leaderboard-table tbody');
+        
+        // Clear existing rows
+        tableBody.innerHTML = '';
+        
+        // Add new rows
+        data.forEach((player, index) => {
+            const row = document.createElement('tr');
+            
+            // Determine rank styling
+            let rankClass = 'rank';
+            if (player.rank === 1) rankClass += ' rank-1';
+            else if (player.rank === 2) rankClass += ' rank-2';
+            else if (player.rank === 3) rankClass += ' rank-3';
+            
+            row.innerHTML = `
+                <td class="${rankClass}">${player.rank || index + 1}</td>
+                <td>
+                    <div class="player">
+                        <div class="player-avatar">
+                            <img src="/api/placeholder/40/40" alt="User Avatar">
+                        </div>
+                        <div class="player-info">
+                            <div class="player-name">${player.name}</div>
+                            <div class="player-title">${player.title}</div>
+                        </div>
+                    </div>
+                </td>
+                <td class="score">${player.score}</td>
+                <td>${player.completed} completed</td>
+                <td>
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: ${player.winRate}%;"></div>
+                    </div>
+                    ${player.winRate}%
+                </td>
+                <td>${player.streak} days</td>
+                <td>
+                    <div class="badge-container">
+                        <div class="badge badge-gold">${player.badges?.gold || 0}</div>
+                        <div class="badge badge-silver">${player.badges?.silver || 0}</div>
+                        <div class="badge badge-bronze">${player.badges?.bronze || 0}</div>
+                    </div>
+                </td>
+            `;
+            
+            tableBody.appendChild(row);
+        });
+        
+        // If no results found
+        if (data.length === 0) {
+            const row = document.createElement('tr');
+            row.innerHTML = `
+                <td colspan="7" style="text-align: center; padding: 2rem;">
+                    No results found. Try adjusting your filters.
+                </td>
+            `;
+            tableBody.appendChild(row);
+        }
+        
+        // Update pagination based on number of results
+        updatePagination(Math.ceil(data.length / 10));
+    }
+
+    // Pagination functionality
+    const pageButtons = document.querySelectorAll('.pagination .page-btn');
+    const prevButton = pageButtons[0];
+    const nextButton = pageButtons[pageButtons.length - 1];
+    
+    pageButtons.forEach((btn, index) => {
+        // Skip first and last buttons (prev/next)
+        if (index === 0 || index === pageButtons.length - 1) return;
+        
+        btn.addEventListener('click', function() {
+            const pageNum = parseInt(this.textContent);
+            loadPage(pageNum);
+            setActivePage(pageNum);
+        });
+    });
+    
+    prevButton.addEventListener('click', function() {
+        const activePage = document.querySelector('.pagination .page-btn.active');
+        const pageNum = parseInt(activePage.textContent);
+        if (pageNum > 1) {
+            loadPage(pageNum - 1);
+            setActivePage(pageNum - 1);
+        }
+    });
+    
+    nextButton.addEventListener('click', function() {
+        const activePage = document.querySelector('.pagination .page-btn.active');
+        const pageNum = parseInt(activePage.textContent);
+        const lastPage = parseInt(document.querySelector('.pagination .page-btn:nth-last-child(2)').textContent);
+        if (pageNum < lastPage) {
+            loadPage(pageNum + 1);
+            setActivePage(pageNum + 1);
+        }
+    });
+    
+    function loadPage(pageNum) {
+        // In a real app, this would fetch data for the specific page
+        console.log(`Loading page ${pageNum}`);
+        
+        // For demonstration, we'll just scroll to top of table
+        document.querySelector('.leaderboard-table').scrollIntoView({
+            behavior: 'smooth',
+            block: 'start'
+        });
+    }
+    
+    function setActivePage(pageNum) {
+        pageButtons.forEach((btn, index) => {
+            // Skip first and last buttons (prev/next)
+            if (index === 0 || index === pageButtons.length - 1) return;
+            
+            btn.classList.toggle('active', parseInt(btn.textContent) === pageNum);
+        });
+    }
+    
+    function updatePagination(totalPages) {
+        // Skip first and last buttons (prev/next)
+        const numberButtons = Array.from(pageButtons).slice(1, -1);
+        
+        // Update page numbers (simplified - a real app would handle more pages)
+        numberButtons.forEach((btn, index) => {
+            if (index < totalPages) {
+                btn.textContent = index + 1;
+                btn.style.display = 'flex';
+            } else {
+                btn.style.display = 'none';
+            }
+        });
+        
+        // Set first page as active
+        setActivePage(1);
+    }
+
+    // Additional CSS for mobile menu in JS
+    // Would normally be in the CSS file but adding here for completeness
+    const style = document.createElement('style');
+    style.textContent = `
+        @media (max-width: 768px) {
+            .nav-links.active, .auth-buttons.active {
+                display: flex;
+                flex-direction: column;
+                position: absolute;
+                top: 60px;
+                left: 0;
+                width: 100%;
+                background-color: var(--darker-bg);
+                padding: 1rem;
+                gap: 1rem;
+                box-shadow: var(--shadow);
+                z-index: 99;
+            }
+            
+            .auth-buttons.active {
+                top: unset;
+                bottom: 0;
+                border-top: 1px solid #3A3A4F;
+            }
+            
+            .hamburger.active .bar:nth-child(1) {
+                transform: translateY(9px) rotate(45deg);
+            }
+            
+            .hamburger.active .bar:nth-child(2) {
+                opacity: 0;
+            }
+            
+            .hamburger.active .bar:nth-child(3) {
+                transform: translateY(-9px) rotate(-45deg);
+            }
+            
+            .rotate-down {
+                transform: translateY(9px) rotate(45deg);
+            }
+            
+            .fade-out {
+                opacity: 0;
+            }
+            
+            .rotate-up {
+                transform: translateY(-9px) rotate(-45deg);
+            }
+        }
+    `;
+    document.head.appendChild(style);
+
+    // Initialize achievement animations on scroll
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                const progressFill = entry.target.querySelector('.progress-fill');
+                const width = progressFill.style.width;
+                
+                // Animate progress bars when they come into view
+                progressFill.style.width = '0%';
+                setTimeout(() => {
+                    progressFill.style.transition = 'width 1s ease-out';
+                    progressFill.style.width = width;
+                }, 100);
+                
+                // Unobserve after animation
+                observer.unobserve(entry.target);
+            }
+        });
+    }, { threshold: 0.2 });
+    
+    // Observe all achievement cards
+    document.querySelectorAll('.achievement-card').forEach(card => {
+        observer.observe(card);
+    });
+    
+    // Add tooltip functionality for badges
+    const badges = document.querySelectorAll('.badge');
+    badges.forEach(badge => {
+        badge.setAttribute('title', getBadgeTitle(badge));
+        
+        // Simple tooltip functionality
+        badge.addEventListener('mouseenter', function(e) {
+            const tooltip = document.createElement('div');
+            tooltip.className = 'badge-tooltip';
+            tooltip.textContent = getBadgeTitle(this);
+            tooltip.style.position = 'absolute';
+            tooltip.style.top = `${e.pageY - 40}px`;
+            tooltip.style.left = `${e.pageX}px`;
+            tooltip.style.background = 'var(--darker-bg)';
+            tooltip.style.color = 'var(--text)';
+            tooltip.style.padding = '0.5rem';
+            tooltip.style.borderRadius = '4px';
+            tooltip.style.boxShadow = 'var(--shadow)';
+            tooltip.style.zIndex = '100';
+            tooltip.style.fontSize = '0.875rem';
+            document.body.appendChild(tooltip);
+        });
+        
+        badge.addEventListener('mouseleave', function() {
+            const tooltip = document.querySelector('.badge-tooltip');
+            if (tooltip) tooltip.remove();
+        });
+    });
+    
+    // Helper function to get badge titles
+    function getBadgeTitle(badge) {
+        if (badge.classList.contains('badge-gold')) return 'Gold Badge - Top Performance';
+        if (badge.classList.contains('badge-silver')) return 'Silver Badge - Excellent Performance';
+        if (badge.classList.contains('badge-bronze')) return 'Bronze Badge - Good Performance';
+        return 'Badge';
+    }
+    
+    // Initialize the leaderboard with the default tab data
+    const defaultTab = document.querySelector('.tab.active') || document.querySelector('.tab');
+    if (defaultTab) {
+        const tabName = defaultTab.textContent;
+        updateLeaderboard(leaderboardData[tabName] || []);
+    }
+});
+    </script>
+</body>
+</html>

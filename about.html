@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us - CodeArena</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        /* Additional CSS for About page */
+        .about-hero {
+            background: linear-gradient(135deg, #2a2a72 0%, #009ffd 100%);
+            padding: 120px 0 80px;
+            color: white;
+            text-align: center;
+        }
+
+        .about-hero h1 {
+            font-size: 3rem;
+            margin-bottom: 20px;
+        }
+
+        .about-hero p {
+            font-size: 1.2rem;
+            max-width: 800px;
+            margin: 0 auto 30px;
+            opacity: 0.9;
+        }
+
+        .about-section {
+            padding: 80px 0;
+        }
+
+        .about-section .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .two-column-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+
+        .mission-image, .vision-image, .team-member-image {
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .mission-image img, .vision-image img {
+            width: 100%;
+            height: auto;
+            transition: transform 0.5s ease;
+        }
+
+        .mission-image:hover img, .vision-image:hover img {
+            transform: scale(1.05);
+        }
+
+        .about-content h2 {
+            font-size: 2.2rem;
+            margin-bottom: 20px;
+            color: #2a2a72;
+        }
+
+        .about-content p {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            margin-bottom: 20px;
+            color: #555;
+        }
+
+        .values-section {
+            background-color: #f9f9f9;
+        }
+
+        .values-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .value-card {
+            background: white;
+            border-radius: 10px;
+            padding: 30px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .value-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .value-icon {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            color: #ff7d3c;
+        }
+
+        .value-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            color: #2a2a72;
+        }
+
+        .team-section {
+            padding: 80px 0;
+            text-align: center;
+        }
+
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 40px;
+            margin-top: 60px;
+        }
+
+        .team-member {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease;
+        }
+
+        .team-member:hover {
+            transform: translateY(-10px);
+        }
+
+        .team-member-image {
+            height: 250px;
+            overflow: hidden;
+        }
+
+        .team-member-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .team-member-info {
+            padding: 25px;
+        }
+
+        .team-member-info h3 {
+            font-size: 1.5rem;
+            margin-bottom: 5px;
+            color: #2a2a72;
+        }
+
+        .team-member-info p {
+            color: #ff7d3c;
+            font-weight: 500;
+            margin-bottom: 15px;
+        }
+
+        .team-member-bio {
+            color: #555;
+            font-size: 0.95rem;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+
+        .social-links-team {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+        }
+
+        .social-links-team a {
+            color: #2a2a72;
+            font-size: 1.2rem;
+            transition: color 0.3s ease;
+        }
+
+        .social-links-team a:hover {
+            color: #ff7d3c;
+        }
+
+        .stats-section {
+            background: linear-gradient(135deg, #2a2a72 0%, #009ffd 100%);
+            color: white;
+            padding: 80px 0;
+            text-align: center;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 30px;
+            margin-top: 50px;
+        }
+
+        .stat-item h3 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+
+        .stat-item p {
+            font-size: 1.1rem;
+            opacity: 0.8;
+        }
+
+        .cta-about {
+            background-color: white;
+            padding: 100px 0;
+            text-align: center;
+        }
+
+        .cta-about h2 {
+            font-size: 2.5rem;
+            color: #2a2a72;
+            margin-bottom: 20px;
+        }
+
+        .cta-about p {
+            font-size: 1.2rem;
+            color: #555;
+            max-width: 700px;
+            margin: 0 auto 40px;
+        }
+
+        @media (max-width: 1024px) {
+            .values-grid, .team-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 40px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .two-column-grid {
+                grid-template-columns: 1fr;
+            }
+            .about-hero h1 {
+                font-size: 2.5rem;
+            }
+            .mission-content, .vision-content {
+                text-align: center;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .values-grid, .team-grid, .stats-grid {
+                grid-template-columns: 1fr;
+            }
+            .about-hero h1 {
+                font-size: 2rem;
+            }
+            .about-content h2 {
+                font-size: 1.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="loading-screen">
+        <div class="loading-animation">
+            <div class="code-brackets">&lt;/&gt;</div>
+            <div class="loader"></div>
+        </div>
+        <p>Loading the Arena...</p>
+    </div>
+
+    <nav class="navbar">
+        <div class="logo">
+            <span class="code-brackets">&lt;/&gt;</span>
+            <span>CodeArena</span>
+        </div>
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="challenges.html">Challenges</a>
+            <a href="leaderboard.html">Leaderboard</a>
+            <a href="profile.html">Profile</a>
+            <a href="about.html" class="active">About</a>
+        </div>
+        <div class="auth-buttons">
+            <a href="login.html" class="btn btn-outline">Login</a>
+            <a href="signup.html" class="btn btn-primary">Sign Up</a>
+        </div>
+        <div class="hamburger">
+            <div class="bar"></div>
+            <div class="bar"></div>
+            <div class="bar"></div>
+        </div>
+    </nav>
+
+    <section class="about-hero">
+        <div class="container">
+            <h1>About CodeArena</h1>
+            <p>We're on a mission to transform how people learn and master coding through gamification, competition, and community.</p>
+        </div>
+    </section>
+
+    <section class="about-section mission-section">
+        <div class="container">
+            <div class="two-column-grid">
+                <div class="mission-image">
+                    <img src="/api/placeholder/600/400" alt="CodeArena Mission">
+                </div>
+                <div class="about-content mission-content">
+                    <h2>Our Mission</h2>
+                    <p>CodeArena was born from a simple observation: traditional coding education often lacks engagement and real-world application. We set out to create a platform that transforms learning to code from a solitary experience into an exciting competition.</p>
+                    <p>Our mission is to democratize coding education by making it accessible, engaging, and effective for everyone. We believe that the best way to learn is by doing, competing, and collaborating with peers.</p>
+                    <p>Through our gamified challenges and competitive environment, we're helping coders at all levels master their skills and prepare for real-world development scenarios.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="about-section vision-section">
+        <div class="container">
+            <div class="two-column-grid">
+                <div class="about-content vision-content">
+                    <h2>Our Vision</h2>
+                    <p>We envision a world where learning to code is as engaging as playing a game. Where developers can continuously improve their skills through friendly competition and collaboration.</p>
+                    <p>Our platform is designed to create a community of problem solvers who support each other's growth while pushing the boundaries of what's possible with code.</p>
+                    <p>By 2030, we aim to help 10 million people worldwide master coding skills and land their dream jobs in tech. We're building not just a platform, but a movement to transform how coding is taught and learned.</p>
+                </div>
+                <div class="vision-image">
+                    <img src="/api/placeholder/600/400" alt="CodeArena Vision">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="about-section values-section">
+        <div class="container">
+            <div class="section-header text-center">
+                <h2 class="section-title">Our <span class="highlight">Values</span></h2>
+                <p>These core principles guide everything we do at CodeArena.</p>
+            </div>
+            <div class="values-grid">
+                <div class="value-card">
+                    <div class="value-icon">
+                        <i class="fas fa-rocket"></i>
+                    </div>
+                    <h3>Innovation</h3>
+                    <p>We constantly push the boundaries of what's possible in coding education, bringing fresh ideas and approaches to help our users learn more effectively.</p>
+                </div>
+                <div class="value-card">
+                    <div class="value-icon">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <h3>Community</h3>
+                    <p>We believe that learning is better together. Our platform fosters a supportive community where coders can learn from each other and grow together.</p>
+                </div>
+                <div class="value-card">
+                    <div class="value-icon">
+                        <i class="fas fa-gamepad"></i>
+                    </div>
+                    <h3>Gamification</h3>
+                    <p>Learning should be fun. We use game mechanics to make the process of mastering coding skills more engaging and rewarding.</p>
+                </div>
+                <div class="value-card">
+                    <div class="value-icon">
+                        <i class="fas fa-lightbulb"></i>
+                    </div>
+                    <h3>Practical Learning</h3>
+                    <p>We focus on real-world applications and industry-relevant challenges that prepare our users for actual development scenarios they'll face in their careers.</p>
+                </div>
+                <div class="value-card">
+                    <div class="value-icon">
+                        <i class="fas fa-globe"></i>
+                    </div>
+                    <h3>Inclusivity</h3>
+                    <p>We strive to make coding accessible to everyone, regardless of background, location, or prior experience. Our platform accommodates all skill levels.</p>
+                </div>
+                <div class="value-card">
+                    <div class="value-icon">
+                        <i class="fas fa-award"></i>
+                    </div>
+                    <h3>Excellence</h3>
+                    <p>We encourage users to push themselves to achieve their best and continually improve their skills through challenges of increasing difficulty.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="team-section">
+        <div class="container">
+            <div class="section-header text-center">
+                <h2 class="section-title">Meet Our <span class="highlight">Team</span></h2>
+                <p>The passionate minds behind CodeArena.</p>
+            </div>
+            <div class="team-grid">
+                <div class="team-member">
+                    <div class="team-member-image">
+                        <img src="/api/placeholder/400/400" alt="Team Member">
+                    </div>
+                    <div class="team-member-info">
+                        <h3>Alex Chen</h3>
+                        <p>Founder & CEO</p>
+                        <p class="team-member-bio">Former Google engineer with a passion for making coding education accessible to everyone. Started CodeArena in 2023.</p>
+                        <div class="social-links-team">
+                            <a href="#"><i class="fab fa-twitter"></i></a>
+                            <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                            <a href="#"><i class="fab fa-github"></i></a>
+                        </div>
+                    </div>
+                </div>
+                <div class="team-member">
+                    <div class="team-member-image">
+                        <img src="/api/placeholder/400/400" alt="Team Member">
+                    </div>
+                    <div class="team-member-info">
+                        <h3>Maya Rodriguez</h3>
+                        <p>CTO</p>
+                        <p class="team-member-bio">Full-stack developer with 10+ years of experience in building scalable platforms. Leads our technical infrastructure and challenge design.</p>
+                        <div class="social-links-team">
+                            <a href="#"><i class="fab fa-twitter"></i></a>
+                            <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                            <a href="#"><i class="fab fa-github"></i></a>
+                        </div>
+                    </div>
+                </div>
+                <div class="team-member">
+                    <div class="team-member-image">
+                        <img src="/api/placeholder/400/400" alt="Team Member">
+                    </div>
+                    <div class="team-member-info">
+                        <h3>David Kim</h3>
+                        <p>Head of Education</p>
+                        <p class="team-member-bio">Former computer science professor with a Ph.D. in CS Education. Oversees our curriculum and learning methodologies.</p>
+                        <div class="social-links-team">
+                            <a href="#"><i class="fab fa-twitter"></i></a>
+                            <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                            <a href="#"><i class="fab fa-github"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="stats-section">
+        <div class="container">
+            <h2>CodeArena By The Numbers</h2>
+            <div class="stats-grid">
+                <div class="stat-item">
+                    <h3>50K+</h3>
+                    <p>Active Users</p>
+                </div>
+                <div class="stat-item">
+                    <h3>500+</h3>
+                    <p>Coding Challenges</p>
+                </div>
+                <div class="stat-item">
+                    <h3>120+</h3>
+                    <p>Countries Reached</p>
+                </div>
+                <div class="stat-item">
+                    <h3>15K+</h3>
+                    <p>Jobs Landed</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="cta-about">
+        <div class="container">
+            <h2>Ready to Join the Arena?</h2>
+            <p>Take your coding skills to the next level by competing against peers, solving real-world challenges, and becoming part of our growing community.</p>
+            <a href="signup.html" class="btn btn-primary btn-large">Start Coding Now</a>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-top">
+            <div class="footer-column">
+                <div class="footer-logo">
+                    <span class="code-brackets">&lt;/&gt;</span>
+                    <span>CodeArena</span>
+                </div>
+                <p>Master coding through competition, challenges, and community.</p>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                    <a href="#"><i class="fab fa-github"></i></a>
+                </div>
+            </div>
+            <div class="footer-column">
+                <h3>Navigate</h3>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="challenges.html">Challenges</a></li>
+                    <li><a href="leaderboard.html">Leaderboard</a></li>
+                    <li><a href="profile.html">Profile</a></li>
+                    <li><a href="about.html">About</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h3>Resources</h3>
+                <ul>
+                    <li><a href="#">Documentation</a></li>
+                    <li><a href="#">API Reference</a></li>
+                    <li><a href="#">Learning Paths</a></li>
+                    <li><a href="#">Blog</a></li>
+                    <li><a href="#">Community Forum</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h3>Legal</h3>
+                <ul>
+                    <li><a href="#">Terms of Service</a></li>
+                    <li><a href="#">Privacy Policy</a></li>
+                    <li><a href="#">Cookie Policy</a></li>
+                    <li><a href="#">Code of Conduct</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 CodeArena. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Wait for DOM to fully load
+document.addEventListener('DOMContentLoaded', function() {
+    // Handle loading screen
+    setTimeout(function() {
+        document.querySelector('.loading-screen').style.opacity = '0';
+        setTimeout(function() {
+            document.querySelector('.loading-screen').style.display = 'none';
+        }, 500);
+    }, 1500);
+
+    
+
+    // Smooth scrolling for anchor links
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function(e) {
+            const targetId = this.getAttribute('href');
+            if (targetId !== '#') {
+                e.preventDefault();
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 70,
+                        behavior: 'smooth'
+                    });
+                }
+            }
+        });
+    });
+
+    // Animation on scroll for about page elements
+    const animateOnScroll = function() {
+        const elements = document.querySelectorAll('.mission-image, .vision-image, .about-content, .value-card, .team-member, .stat-item');
+        
+        elements.forEach(element => {
+            const elementPosition = element.getBoundingClientRect().top;
+            const windowHeight = window.innerHeight;
+            
+            if (elementPosition < windowHeight - 100) {
+                element.classList.add('fade-in');
+            }
+        });
+    };
+
+    // Initial check for elements in view
+    animateOnScroll();
+    
+    // Check on scroll
+    window.addEventListener('scroll', animateOnScroll);
+    
+    // Counter animation for stats section
+    const statsSection = document.querySelector('.stats-section');
+    let countersStarted = false;
+    
+    window.addEventListener('scroll', function() {
+        if (!countersStarted && window.scrollY + window.innerHeight > statsSection.offsetTop) {
+            const counters = document.querySelectorAll('.stat-item h3');
+            
+            counters.forEach(counter => {
+                const target = parseInt(counter.innerText.replace(/[^0-9]/g, ''));
+                const duration = 2000;
+                const increment = target / (duration / 16);
+                let current = 0;
+                
+                const updateCounter = () => {
+                    current += increment;
+                    if (current < target) {
+                        // Add the suffix (+ or K+) depending on the original text
+                        const suffix = counter.innerText.includes('K+') ? 'K+' : '+';
+                        counter.innerText = Math.floor(current) + suffix;
+                        requestAnimationFrame(updateCounter);
+                    } else {
+                        counter.innerText = counter.innerText;
+                    }
+                };
+                
+                updateCounter();
+            });
+            
+            countersStarted = true;
+        }
+    });
+});
+    </script>
+</body>
+</html>
